@@ -90,9 +90,7 @@ const Inbox = () => {
   const [messages, setMessages] = useState<NetmeraPushObject[]>([]);
   const [hasNextPage, setHasNextPage] = useState(false);
   const [counts, setCounts] = useState<Counts>();
-  const [preferenceCategories, setPreferenceCategories] = useState<{id?: number; name: string}[]>(
-    [],
-  );
+  const [preferenceCategories, setPreferenceCategories] = useState<string[]>([]);
   const [summary, setSummary] = useState<NetmeraCategory[]>([]);
   const [loading, setLoading] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
@@ -105,7 +103,6 @@ const Inbox = () => {
   const [menuVisible, setMenuVisible] = useState(false);
 
   const selectedCategory = chip.kind === 'category' ? chip.name : undefined;
-  const selectedCategoryId = preferenceCategories.find(c => c.name === selectedCategory)?.id;
   const listStatus =
     chip.kind === 'unread'
       ? NMInboxStatus.STATUS_UNREAD
@@ -117,8 +114,8 @@ const Inbox = () => {
     const filter = new NMInboxStatusCountFilter();
     filter.nmInboxStatus = NMInboxStatus.STATUS_ALL;
     filter.includeExpired = includeExpired;
-    if (selectedCategoryId !== undefined) {
-      filter.categoryList = [selectedCategoryId];
+    if (selectedCategory) {
+      filter.categoryList = [selectedCategory];
     }
     try {
       const result = await Netmera.getInboxCountForStatus(filter);
@@ -131,7 +128,7 @@ const Inbox = () => {
     } catch {
       setCounts(undefined);
     }
-  }, [includeExpired, selectedCategoryId]);
+  }, [includeExpired, selectedCategory]);
 
   const loadCategorySummary = useCallback(async () => {
     const filter = new NetmeraCategoryFilter();
@@ -206,9 +203,7 @@ const Inbox = () => {
     try {
       const preferences = await Netmera.getUserCategoryPreferenceList();
       setPreferenceCategories(
-        preferences
-          .filter(preference => preference.categoryName)
-          .map(preference => ({id: preference.categoryId, name: preference.categoryName!})),
+        preferences.flatMap(preference => (preference.categoryName ? [preference.categoryName] : [])),
       );
     } catch {
       setPreferenceCategories([]);
@@ -365,7 +360,7 @@ const Inbox = () => {
     {kind: 'unread'},
     ...[
       ...new Set([
-        ...preferenceCategories.map(category => category.name),
+        ...preferenceCategories,
         ...summary
           .map(category => category.categoryName ?? '')
           .filter(Boolean)
