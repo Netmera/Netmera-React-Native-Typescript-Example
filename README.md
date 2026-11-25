@@ -191,8 +191,8 @@ RNNetmera.initNetmera()
 
    ```
    // For receiving Media Push, you must add Netmera pods to top of your Podfile.
-   pod 'NetmeraNotificationServiceExtension', "4.23.0"
-   pod "NetmeraNotificationContentExtension", "4.23.0"
+   pod 'NetmeraNotificationServiceExtension', "4.30.0"
+   pod "NetmeraNotificationContentExtension", "4.30.0"
    ```
 
 7. In order to use the widget URL callback, add these lines into `AppDelegate.swift` file.
@@ -499,7 +499,7 @@ You can fetch the Netmera inbox as following. For more detailed usage, please se
  const fetchInbox = async () => {
      try {
          const netmeraInboxFilter = new NetmeraInboxFilter();
-         netmeraInboxFilter.status = Netmera.PUSH_OBJECT_STATUS_UNREAD;
+         netmeraInboxFilter.status = NMInboxStatus.STATUS_UNREAD;
          netmeraInboxFilter.pageSize = 2; // Fetch two push object
          const inbox = await Netmera.fetchInbox(netmeraInboxFilter);
          console.log("inbox", inbox);
@@ -508,6 +508,22 @@ You can fetch the Netmera inbox as following. For more detailed usage, please se
      }
  }
 ```
+
+##### Netmera Inbox Status Update Examples
+
+You can update the status of inbox messages by passing the push objects returned by `fetchInbox` or `fetchNextPage`. The status must be `STATUS_READ`, `STATUS_UNREAD` or `STATUS_DELETED`.
+
+```
+ const markAsRead = async (pushObjects: NetmeraPushObject[]) => {
+     try {
+         await Netmera.inboxUpdateStatusForPushObjects(pushObjects, NMInboxStatus.STATUS_READ);
+     } catch (e) {
+         console.log("error", e)
+     }
+ }
+```
+
+Each message is matched by its `pushId` and `pushInstanceId`. If any of them is no longer in the fetched inbox, the call is rejected with code `2021` and nothing is updated. A message leaves the fetched inbox when its new status is outside the fetch filter, so to update the same messages more than once (for example, mark as read and then undo), fetch the inbox with `STATUS_ALL`. The index-based `Netmera.inboxUpdateStatus(fromIndex, toIndex, status)` is deprecated.
 
 ##### Netmera Inbox Category Examples
 
