@@ -34,6 +34,7 @@ import Settings from './src/screens/Settings';
 import Profile from './src/screens/Profile';
 import Permissions from './src/screens/Permissions';
 import InAppMessages from './src/screens/InAppMessages';
+import RemoteConfig from './src/screens/RemoteConfig';
 import AutoTrackingAutomation, {
   AutoTrackingAutomationModal,
   AutoTrackingAutomationPlain,
@@ -91,6 +92,7 @@ const RootStack = createNativeStackNavigator({
     Location: Location,
     Permissions: {screen: Permissions, options: {title: 'User Settings'}},
     InAppMessages: {screen: InAppMessages, options: {title: 'In-App Messages'}},
+    RemoteConfig: {screen: RemoteConfig, options: {title: 'Remote Config'}},
     Autotracking: {screen: MenuScreen, options: {title: menus.Autotracking.title}},
     AutoTrackingAutomation: {
       screen: AutoTrackingAutomation,

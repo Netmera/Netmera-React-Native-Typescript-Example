@@ -20,7 +20,8 @@ type Screen =
   | 'AutoTrackTest'
   | 'AutoTrackFlatListTest'
   | 'StackNavTest'
-  | 'Inbox';
+  | 'Inbox'
+  | 'RemoteConfig';
 
 export interface MenuEntry {
   id: string;
@@ -83,6 +84,13 @@ export const menus = {
         subtitle:
           'To manage location authorization status and location-based features.',
         screen: 'Location',
+      },
+      {
+        id: 'remoteConfig',
+        title: 'Remote Config',
+        subtitle:
+          'To read cached and fetched remote config variables and observe SDK-initiated updates.',
+        screen: 'RemoteConfig',
       },
       {
         id: 'deviceInfo',
