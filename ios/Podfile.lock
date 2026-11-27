@@ -62,29 +62,29 @@ PODS:
     - nanopb/encode (= 3.30910.0)
   - nanopb/decode (3.30910.0)
   - nanopb/encode (3.30910.0)
-  - NetmeraAdvertisingId (4.30.0):
-    - NetmeraAnalytic (= 4.30.0)
-  - NetmeraAnalytic (4.30.0):
-    - NetmeraSwiftCore (= 4.30.0)
-  - NetmeraAnalyticAutotracking (4.30.0):
-    - NetmeraAnalytic (= 4.30.0)
-  - NetmeraGeofence (4.30.0):
-    - NetmeraLocation (= 4.30.0)
-  - NetmeraLiveActivity (4.30.0):
-    - NetmeraSwiftCore (= 4.30.0)
-  - NetmeraLocation (4.30.0):
-    - NetmeraAnalytic (= 4.30.0)
-  - NetmeraNotification (4.30.0):
-    - NetmeraNotificationCore (= 4.30.0)
-  - NetmeraNotificationContentExtension (4.30.0):
-    - NetmeraNotificationCore (= 4.30.0)
-  - NetmeraNotificationCore (4.30.0):
-    - NetmeraAnalytic (= 4.30.0)
-  - NetmeraNotificationInbox (4.30.0):
-    - NetmeraNotificationCore (= 4.30.0)
-  - NetmeraNotificationServiceExtension (4.30.0):
-    - NetmeraNotificationCore (= 4.30.0)
-  - NetmeraSwiftCore (4.30.0)
+  - NetmeraAdvertisingId (4.31.0):
+    - NetmeraAnalytic (= 4.31.0)
+  - NetmeraAnalytic (4.31.0):
+    - NetmeraSwiftCore (= 4.31.0)
+  - NetmeraAnalyticAutotracking (4.31.0):
+    - NetmeraAnalytic (= 4.31.0)
+  - NetmeraGeofence (4.31.0):
+    - NetmeraLocation (= 4.31.0)
+  - NetmeraLiveActivity (4.31.0):
+    - NetmeraSwiftCore (= 4.31.0)
+  - NetmeraLocation (4.31.0):
+    - NetmeraAnalytic (= 4.31.0)
+  - NetmeraNotification (4.31.0):
+    - NetmeraNotificationCore (= 4.31.0)
+  - NetmeraNotificationContentExtension (4.31.0):
+    - NetmeraNotificationCore (= 4.31.0)
+  - NetmeraNotificationCore (4.31.0):
+    - NetmeraAnalytic (= 4.31.0)
+  - NetmeraNotificationInbox (4.31.0):
+    - NetmeraNotificationCore (= 4.31.0)
+  - NetmeraNotificationServiceExtension (4.31.0):
+    - NetmeraNotificationCore (= 4.31.0)
+  - NetmeraSwiftCore (4.31.0)
   - PromisesObjC (2.4.1)
   - RCTDeprecation (0.86.0)
   - RCTRequired (0.86.0)
@@ -2114,16 +2114,16 @@ PODS:
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
     - Yoga
-  - RNNetmera (2.4.0):
+  - RNNetmera (2.5.0-beta01):
     - hermes-engine
-    - NetmeraAdvertisingId (= 4.30.0)
-    - NetmeraAnalytic (= 4.30.0)
-    - NetmeraAnalyticAutotracking (= 4.30.0)
-    - NetmeraGeofence (= 4.30.0)
-    - NetmeraLiveActivity (= 4.30.0)
-    - NetmeraLocation (= 4.30.0)
-    - NetmeraNotification (= 4.30.0)
-    - NetmeraNotificationInbox (= 4.30.0)
+    - NetmeraAdvertisingId (= 4.31.0)
+    - NetmeraAnalytic (= 4.31.0)
+    - NetmeraAnalyticAutotracking (= 4.31.0)
+    - NetmeraGeofence (= 4.31.0)
+    - NetmeraLiveActivity (= 4.31.0)
+    - NetmeraLocation (= 4.31.0)
+    - NetmeraNotification (= 4.31.0)
+    - NetmeraNotificationInbox (= 4.31.0)
     - RCTRequired
     - RCTTypeSafety
     - React-Core
@@ -2196,8 +2196,8 @@ PODS:
 DEPENDENCIES:
   - FBLazyVector (from `../node_modules/react-native/Libraries/FBLazyVector`)
   - hermes-engine (from `../node_modules/react-native/sdks/hermes-engine/hermes-engine.podspec`)
-  - NetmeraNotificationContentExtension (= 4.30.0)
-  - NetmeraNotificationServiceExtension (= 4.30.0)
+  - NetmeraNotificationContentExtension (= 4.31.0)
+  - NetmeraNotificationServiceExtension (= 4.31.0)
   - RCTDeprecation (from `../node_modules/react-native/ReactApple/Libraries/RCTFoundation/RCTDeprecation`)
   - RCTRequired (from `../node_modules/react-native/Libraries/Required`)
   - RCTSwiftUI (from `../node_modules/react-native/ReactApple/RCTSwiftUI`)
@@ -2493,18 +2493,18 @@ SPEC CHECKSUMS:
   GoogleUtilities: 4e0c2ad9fa0d0d18b5c4df8bf57b461cba35b0bb
   hermes-engine: 173667ec2abd983cb022f881e5117befc25deb46
   nanopb: fad817b59e0457d11a5dfbde799381cd727c1275
-  NetmeraAdvertisingId: 2a5790c5e0d120208265cd80b82c2af098b0adac
-  NetmeraAnalytic: 273e67856de44a6589051aa03fc2ada53f43e512
-  NetmeraAnalyticAutotracking: 9cd3c636a1745d6d1c8b81073cb1b3563b759a87
-  NetmeraGeofence: b8e56a8ff8fe13cd90b1774a7eec30f60d293c46
-  NetmeraLiveActivity: a155843ab6a2c05c54daba9cc2ef76b6aeda9aec
-  NetmeraLocation: bd9a7b7e66854c2ef13e9ea1fcce169d3b5fc088
-  NetmeraNotification: acd482d3dbb3b926bcceaadc6469bd850b34cca7
-  NetmeraNotificationContentExtension: 2c293db76bd98b8ebbd28540d588deca29118e91
-  NetmeraNotificationCore: 3ac699c4de67a29fc84b6a3d73d99ce48f88d56d
-  NetmeraNotificationInbox: ef9016d7103199be52163b3869226d8f081e3364
-  NetmeraNotificationServiceExtension: b9cd679c072f543566ec29c0ea8e5af220899124
-  NetmeraSwiftCore: 5f485af079bb65c173db506fad4f9a9f0008c21b
+  NetmeraAdvertisingId: d43457cb3b050f59e0d91d7f27032e4e470520f8
+  NetmeraAnalytic: 0e765f5c40ad0fd0b6fff3bf0384e2016b08ee87
+  NetmeraAnalyticAutotracking: b41f01a5c9535a4abaeda6d73c5fb5840ed61ab5
+  NetmeraGeofence: 4a6e52f7b26e9fdbf388723d887d3824d1fcd0f9
+  NetmeraLiveActivity: de35b065cbfdbe46203d09d215990c67407261f6
+  NetmeraLocation: e26dd05fc01d6788da57a7a1cc016fe5144564f9
+  NetmeraNotification: 2b5af64e2ce90ef66a470035288a482d7ca85a0c
+  NetmeraNotificationContentExtension: c4b28c5a36bade978b77ef54da2d52f328d51fdf
+  NetmeraNotificationCore: be9e82a072e0a4188ce39552320ca7ca5391c2d1
+  NetmeraNotificationInbox: 39d2f39653992bc9b61a6c2e3727371a9f571837
+  NetmeraNotificationServiceExtension: 08f1388e8f5b57009de059d6ad1cf8057e760dc2
+  NetmeraSwiftCore: c3fbb9f339ab4298322261a863952e26929fcebe
   PromisesObjC: 752c3227f599e3467650e47ea36f433eeb10c273
   RCTDeprecation: 2a74a2c57675e64419bd89078efde81f7c1de90b
   RCTRequired: 30451112e6fef4e6f31b4e7eee0845156e35e4b0
@@ -2586,10 +2586,10 @@ SPEC CHECKSUMS:
   RNFBApp: ab502c911e5203f22a56998b7ed22e5ecf436da4
   RNFBMessaging: 83417183855f6324900a28a0a007ff4be2f9c08c
   RNGestureHandler: 7ade813d6efb2b650e01afdd54d699bc435843fb
-  RNNetmera: b40e19f40f03ead54d137d641198b99bbf800ad0
+  RNNetmera: b54b2ba9882677f6e45c88dc3494282a401312e6
   RNScreens: 8d318eb8905fa1d3439a1ce5d567f82ae8245657
   Yoga: c30c859b7e9b75e547b600b486fe33165f60de00
 
-PODFILE CHECKSUM: 6c63b98a9d3535dbaded5ff9762cd61b2c8606b6
+PODFILE CHECKSUM: b9f99b484d23291974bd71d4d9ba63fb9341c565
 
 COCOAPODS: 1.16.2
