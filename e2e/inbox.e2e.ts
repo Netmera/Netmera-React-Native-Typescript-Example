@@ -1,5 +1,5 @@
 import {expect as jestExpect} from '@jest/globals';
-import {by, device, element, waitFor} from 'detox';
+import {by, device, element, expect, waitFor} from 'detox';
 import {launchAppWithStub} from './support/launchApp';
 import {openMenu, tap} from './support/navigation';
 import * as stub from './support/stubClient';
@@ -12,8 +12,11 @@ const SET = 'inbox/set';
 const pushInstanceId = (n: number) =>
   device.getPlatform() === 'ios' ? `piid-${n}` : `ui-test-piid-${n}`;
 
+const UNREAD = 2;
+const READ = 1;
+
 // Android messages carry an empty `prms` as the server sends it; one test below leaves it out.
-const messages = (count: number) => ({
+const messages = (count: number, st = UNREAD) => ({
   msgs: Array.from({length: count}, (_, i) =>
     device.getPlatform() === 'ios'
       ? {
@@ -26,14 +29,14 @@ const messages = (count: number) => ({
             pt: 1,
             pid: `pid-${i + 1}`,
             piid: pushInstanceId(i + 1),
-            st: 2,
+            st,
           },
         }
       : {
           pid: `pid-${i + 1}`,
           piid: pushInstanceId(i + 1),
           sts: 0,
-          st: 2,
+          st,
           prms: {},
         },
   ),
@@ -211,6 +214,20 @@ describe('Inbox', () => {
     const body = await bodyOf(SET, after);
     jestExpect(body.st).toBe(1);
     jestExpect([...body.piids].sort()).toEqual([pushInstanceId(1), pushInstanceId(2)]);
+  });
+
+  // A tap would open the message and mark it read, so a read message proves the swipe.
+  it('swiping a read row right marks it unread', async () => {
+    await stub.respond(FETCH, messages(1, READ));
+    await openInbox();
+    const after = await stub.requestCount();
+    // Starts away from the left edge, where iOS would take it as a back swipe.
+    await element(by.id('inbox.list.cell.0')).swipe('right', 'slow', 0.6, 0.2, 0.5);
+
+    const body = await bodyOf(SET, after);
+    jestExpect(body.st).toBe(UNREAD);
+    jestExpect(body.piids).toEqual([pushInstanceId(1)]);
+    await expect(element(by.id('inbox.detail'))).not.toExist();
   });
 
   it('opening an unread message marks it read', async () => {

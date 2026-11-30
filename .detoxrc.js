@@ -21,7 +21,7 @@ module.exports = {
       binaryPath: 'android/app/build/outputs/apk/debug/app-debug.apk',
       build:
         'cd android && ./gradlew :app:assembleDebug :app:assembleAndroidTest -DtestBuildType=debug',
-      reversePorts: [8081, 8089],
+      reversePorts: [8081, 8089, 8090],
     },
   },
   devices: {

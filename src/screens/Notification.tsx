@@ -68,6 +68,14 @@ const Notification = () => {
         onValueChange={changePushReceiving}
       />
       <MenuRow
+        testID="notification.menu.enablePush"
+        title="Enable Push"
+        onPress={() => {
+          Netmera.enablePush();
+          refresh();
+        }}
+      />
+      <MenuRow
         testID="notification.menu.inAppMessages"
         title="In-App Messages"
         showDivider={false}

@@ -1,10 +1,22 @@
+import {expect as jestExpect} from '@jest/globals';
 import {by, device, element, expect, waitFor} from 'detox';
+import {
+  foregroundWithAppOpen,
+  launchAppWithStub,
+  STUB_ALTERNATE_BASE_URL,
+} from './support/launchApp';
 import {openMenu, tap, tapInScroll} from './support/navigation';
-import {answerNotificationPrompt, installWithNotifications} from './support/notifications';
+import {
+  answerNotificationPrompt,
+  installWithNotifications,
+  PUSH_DISABLE,
+  PUSH_ENABLE,
+  QUIET_WINDOW_MS,
+  waitForPushEnableSynced,
+} from './support/notifications';
 import * as stub from './support/stubClient';
+import {wait} from './support/wait';
 
-const PUSH_ENABLE = 'push/enable';
-const PUSH_DISABLE = 'push/disable';
 const PUSH_REGISTER = 'push/register';
 
 const PUSH_SWITCH = 'notification.menu.pushReceivingStatus';
@@ -24,6 +36,11 @@ async function expectPermission(title: string): Promise<void> {
 describe('Notification', () => {
   beforeEach(async () => {
     await stub.reset();
+  });
+
+  afterAll(async () => {
+    // A test switches the base URL; a clean install leaves no changed environment behind.
+    await launchAppWithStub({delete: true});
   });
 
   it('turning push receiving off and on sends push/disable and push/enable', async () => {
@@ -72,5 +89,31 @@ describe('Notification', () => {
     await installWithNotifications('granted');
 
     await stub.waitForRequest(PUSH_REGISTER, {after, bodyContains: '"token"', timeoutMs: 30000});
+  });
+
+  // [platform difference] Red on Android: it sends the push state again on an API key change, not on
+  // a base URL change.
+  it('a new base URL sends push/enable exactly once [platform difference]', async () => {
+    await installWithNotifications('granted');
+    await waitForPushEnableSynced();
+
+    const after = await stub.requestCount();
+    await launchAppWithStub({}, {baseUrl: STUB_ALTERNATE_BASE_URL});
+
+    await stub.waitForRequest(PUSH_ENABLE, {after});
+    await wait(QUIET_WINDOW_MS);
+    jestExpect(await stub.count(PUSH_ENABLE, after)).toBe(1);
+  });
+
+  it('with nothing changed, a relaunch and a foreground send no push state', async () => {
+    await installWithNotifications('granted');
+    await waitForPushEnableSynced();
+
+    const after = await stub.requestCount();
+    await launchAppWithStub();
+    await foregroundWithAppOpen();
+
+    await stub.expectNoRequest(PUSH_ENABLE, {after});
+    await stub.expectNoRequest(PUSH_DISABLE, {after, windowMs: 0});
   });
 });
