@@ -2,6 +2,8 @@ import http from 'http';
 
 export const STUB_PORT = 8089;
 
+type StubbedResponse = {delayMs: number; body: string};
+
 export type RecordedRequest = {
   method: string;
   path: string;
@@ -16,7 +18,7 @@ export type RecordedRequest = {
  */
 export function startStubServer(port = STUB_PORT): Promise<http.Server> {
   const requests: RecordedRequest[] = [];
-  const responses = new Map<string, string>();
+  const responses = new Map<string, StubbedResponse>();
 
   const server = http.createServer((request, response) => {
     const chunks: Buffer[] = [];
@@ -34,9 +36,9 @@ export function startStubServer(port = STUB_PORT): Promise<http.Server> {
         response.end('{}');
       } else if (url.pathname === '/__stub/responses' && request.method === 'POST') {
         try {
-          const {pathContains, body: stubbed} = JSON.parse(body);
+          const {pathContains, delayMs = 0, body: stubbed} = JSON.parse(body);
           responses.delete(pathContains);
-          responses.set(pathContains, JSON.stringify(stubbed));
+          responses.set(pathContains, {delayMs, body: JSON.stringify(stubbed)});
           response.end('{}');
         } catch {
           response.statusCode = 400;
@@ -56,8 +58,8 @@ export function startStubServer(port = STUB_PORT): Promise<http.Server> {
         });
         const stubbed = [...responses.entries()]
           .reverse()
-          .find(([pathContains]) => url.pathname.includes(pathContains));
-        response.end(stubbed?.[1] ?? '{}');
+          .find(([pathContains]) => url.pathname.includes(pathContains))?.[1];
+        setTimeout(() => response.end(stubbed?.body ?? '{}'), stubbed?.delayMs ?? 0);
       }
     });
   });

@@ -11,10 +11,14 @@ export async function reset(): Promise<void> {
   await fetch(`${baseUrl}/__stub/reset`, {method: 'POST'});
 }
 
-export async function respond(pathContains: string, body: unknown): Promise<void> {
+export async function respond(
+  pathContains: string,
+  body: unknown,
+  {delayMs = 0} = {},
+): Promise<void> {
   const response = await fetch(`${baseUrl}/__stub/responses`, {
     method: 'POST',
-    body: JSON.stringify({pathContains, body}),
+    body: JSON.stringify({pathContains, delayMs, body}),
   });
   if (!response.ok) {
     throw new Error(`Stub rejected the response for "${pathContains}"`);
@@ -46,6 +50,11 @@ export async function waitForRequest(
 
 export async function requestCount(): Promise<number> {
   return (await requests()).length;
+}
+
+export async function count(pathContains: string, after = 0): Promise<number> {
+  return (await requests()).slice(after).filter(request => request.path.includes(pathContains))
+    .length;
 }
 
 export async function expectNoRequest(

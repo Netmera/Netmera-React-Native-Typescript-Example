@@ -18,27 +18,28 @@ const STUB_API_KEY = 'e2e';
  */
 export async function launchAppWithStub(
   config: Detox.DeviceLaunchAppConfig = {},
+  {baseUrl = STUB_BASE_URL} = {},
 ): Promise<void> {
   const after = await stub.requestCount();
   if (device.getPlatform() === 'ios') {
-    await launchIos(config);
+    await launchIos(config, baseUrl);
   } else {
-    await launchAndroid(config);
+    await launchAndroid(config, baseUrl);
   }
   // Tapping SDK actions before session/init races the SDK setup.
   await stub.waitForRequest('session/init', {after});
 }
 
-async function launchIos(config: Detox.DeviceLaunchAppConfig): Promise<void> {
+async function launchIos(config: Detox.DeviceLaunchAppConfig, baseUrl: string): Promise<void> {
   device.appLaunchArgs.modify({
     environment: 'custom',
-    baseURL: STUB_BASE_URL,
+    baseURL: baseUrl,
     APIKey: STUB_API_KEY,
   });
   await device.launchApp({newInstance: true, ...config});
 }
 
-async function launchAndroid(config: Detox.DeviceLaunchAppConfig): Promise<void> {
+async function launchAndroid(config: Detox.DeviceLaunchAppConfig, baseUrl: string): Promise<void> {
   // A reinstall wipes the preferences, so it has to happen before they are written.
   const {delete: reinstall, ...launchConfig} = config;
   await device.terminateApp();
@@ -46,15 +47,15 @@ async function launchAndroid(config: Detox.DeviceLaunchAppConfig): Promise<void>
     await device.uninstallApp();
     await device.installApp();
   }
-  writeAndroidCustomEnvironment();
+  writeAndroidCustomEnvironment(baseUrl);
   await device.launchApp({newInstance: true, ...launchConfig});
 }
 
-function writeAndroidCustomEnvironment(): void {
+function writeAndroidCustomEnvironment(baseUrl: string): void {
   const preferences =
     "<?xml version='1.0' encoding='utf-8' standalone='yes' ?><map>" +
     '<string name="environment">custom</string>' +
-    `<string name="baseUrl">${STUB_BASE_URL}</string>` +
+    `<string name="baseUrl">${baseUrl}</string>` +
     `<string name="apiKey">${STUB_API_KEY}</string>` +
     '</map>';
   adbShell(
