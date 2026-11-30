@@ -89,3 +89,11 @@ async function waitForPostedNotification(title: string): Promise<void> {
 export function setAndroidHeadsUpEnabled(enabled: boolean): void {
   adbShell(['settings', 'put', 'global', 'heads_up_notifications_enabled', enabled ? '1' : '0']);
 }
+
+/**
+ * Android only: hands a silent push (no notification) to the SDK through the debug hook, as an
+ * FCM data message would. iOS simulators do not deliver content-available pushes to the app.
+ */
+export async function deliverSilentPushOnAndroid(nm: object): Promise<void> {
+  await device.openURL({url: TEST_PUSH_URL + encodeURIComponent(JSON.stringify(nm))});
+}
