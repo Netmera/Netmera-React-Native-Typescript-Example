@@ -5,6 +5,7 @@
 import React, {useCallback, useEffect, useLayoutEffect, useRef, useState} from 'react';
 import {
   Alert,
+  Animated,
   FlatList,
   Pressable,
   RefreshControl,
@@ -14,6 +15,7 @@ import {
   View,
 } from 'react-native';
 import {useFocusEffect, useNavigation, usePreventRemove} from '@react-navigation/native';
+import {GestureDetector, usePanGesture} from 'react-native-gesture-handler';
 import Toast from 'react-native-toast-message';
 import {
   Netmera,
@@ -39,6 +41,7 @@ interface Counts {
 }
 
 const PAGE_SIZES = [1, 2, 5, 10, 20];
+const SWIPE_THRESHOLD = 80;
 
 const chipKey = (chip: Chip) => (chip.kind === 'category' ? chip.name : chip.kind);
 
@@ -293,6 +296,14 @@ const Inbox = () => {
     });
   };
 
+  const swipeMessage = (message: NetmeraPushObject) => {
+    const status =
+      message.inboxStatus === NMInboxStatus.STATUS_READ
+        ? NMInboxStatus.STATUS_UNREAD
+        : NMInboxStatus.STATUS_READ;
+    runUpdate(() => Netmera.inboxUpdateStatusForPushObjects([message], status));
+  };
+
   const openMessage = async (message: NetmeraPushObject) => {
     let opened = message;
     if (message.inboxStatus === NMInboxStatus.STATUS_UNREAD) {
@@ -435,6 +446,7 @@ const Inbox = () => {
             disabled={loading}
             onPress={() => (selection ? toggleSelected(index) : openMessage(item))}
             onLongPress={() => setSelection(current => current ?? new Set([index]))}
+            onSwipeRight={() => swipeMessage(item)}
           />
         )}
       />
@@ -524,6 +536,7 @@ interface InboxRowProps {
   disabled: boolean;
   onPress: () => void;
   onLongPress: () => void;
+  onSwipeRight: () => void;
 }
 
 // Disabled while fetching: the SDK is replacing its list, which may no longer hold the message.
@@ -535,38 +548,76 @@ const InboxRow = ({
   disabled,
   onPress,
   onLongPress,
+  onSwipeRight,
 }: InboxRowProps) => {
   const isUnread = message.inboxStatus === NMInboxStatus.STATUS_UNREAD;
   const isDeleted = message.inboxStatus === NMInboxStatus.STATUS_DELETED;
   const title = message.title || message.body || '(No content)';
   const body = message.title ? message.body : undefined;
+  const swipeTitle = isDeleted ? 'Restore' : isUnread ? 'Read' : 'Unread';
+
+  const canSwipe = !selecting && !disabled;
+
+  const translateX = useRef(new Animated.Value(0)).current;
+  const swipe = usePanGesture({
+    enabled: canSwipe,
+    activeOffsetX: 10,
+    failOffsetY: [-10, 10],
+    onUpdate: ({translationX}) => translateX.setValue(Math.max(translationX, 0)),
+    onDeactivate: ({translationX, canceled}) => {
+      if (!canceled && translationX > SWIPE_THRESHOLD) {
+        onSwipeRight();
+      }
+      Animated.spring(translateX, {toValue: 0, useNativeDriver: true}).start();
+    },
+  });
 
   return (
-    <Pressable
-      testID={`inbox.list.cell.${index}`}
-      accessibilityRole="button"
-      accessibilityState={{selected, disabled}}
-      disabled={disabled}
-      onPress={onPress}
-      onLongPress={onLongPress}
-      style={({pressed}) => [styles.row, (pressed || selected) && styles.rowHighlighted]}
-    >
-      {selecting ? <Text style={styles.selectMark}>{selected ? '●' : '○'}</Text> : null}
-      <View style={[styles.rowContent, isDeleted && styles.deleted]}>
-        <View style={styles.rowHeader}>
-          {isUnread ? <View style={styles.unreadDot} /> : null}
-          <Text style={[styles.rowTitle, isUnread && styles.rowTitleUnread]} numberOfLines={1}>
-            {title}
-          </Text>
-          <Text style={styles.rowDate}>{isDeleted ? 'Deleted' : formatDate(message.sendDate)}</Text>
-        </View>
-        {body ? (
-          <Text style={styles.rowBody} numberOfLines={2}>
-            {body}
-          </Text>
-        ) : null}
+    <View>
+      <View style={styles.swipeBackground}>
+        <Text style={styles.swipeTitle}>{swipeTitle}</Text>
       </View>
-    </Pressable>
+      <GestureDetector gesture={swipe}>
+        <Animated.View style={[styles.rowSurface, {transform: [{translateX}]}]}>
+          <Pressable
+            testID={`inbox.list.cell.${index}`}
+            accessibilityRole="button"
+            accessibilityState={{selected, disabled}}
+            accessibilityActions={canSwipe ? [{name: 'swipeRight', label: swipeTitle}] : []}
+            onAccessibilityAction={({nativeEvent}) => {
+              if (nativeEvent.actionName === 'swipeRight') {
+                onSwipeRight();
+              }
+            }}
+            disabled={disabled}
+            onPress={onPress}
+            onLongPress={onLongPress}
+            style={({pressed}) => [styles.row, (pressed || selected) && styles.rowHighlighted]}
+          >
+            {selecting ? <Text style={styles.selectMark}>{selected ? '●' : '○'}</Text> : null}
+            <View style={[styles.rowContent, isDeleted && styles.deleted]}>
+              <View style={styles.rowHeader}>
+                {isUnread ? <View style={styles.unreadDot} /> : null}
+                <Text
+                  style={[styles.rowTitle, isUnread && styles.rowTitleUnread]}
+                  numberOfLines={1}
+                >
+                  {title}
+                </Text>
+                <Text style={styles.rowDate}>
+                  {isDeleted ? 'Deleted' : formatDate(message.sendDate)}
+                </Text>
+              </View>
+              {body ? (
+                <Text style={styles.rowBody} numberOfLines={2}>
+                  {body}
+                </Text>
+              ) : null}
+            </View>
+          </Pressable>
+        </Animated.View>
+      </GestureDetector>
+    </View>
   );
 };
 
@@ -636,6 +687,20 @@ const styles = StyleSheet.create({
   emptyHint: {
     fontSize: 14,
     color: AppColors.mutedText,
+  },
+  swipeBackground: {
+    ...StyleSheet.absoluteFill,
+    justifyContent: 'center',
+    paddingHorizontal: 16,
+    backgroundColor: AppColors.primary,
+  },
+  swipeTitle: {
+    fontSize: 15,
+    fontWeight: '600',
+    color: AppColors.surface,
+  },
+  rowSurface: {
+    backgroundColor: AppColors.surface,
   },
   row: {
     flexDirection: 'row',

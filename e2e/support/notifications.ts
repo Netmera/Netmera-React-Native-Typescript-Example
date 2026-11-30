@@ -1,8 +1,14 @@
 import {by, device, system} from 'detox';
 import {tapAndroidSystemElement} from './androidSystemUi';
 import {ANDROID_PACKAGE, adbShell, launchAppWithStub} from './launchApp';
+import * as stub from './stubClient';
+import {wait} from './wait';
 
 const POST_NOTIFICATIONS = 'android.permission.POST_NOTIFICATIONS';
+
+export const PUSH_ENABLE = 'push/enable';
+export const PUSH_DISABLE = 'push/disable';
+export const QUIET_WINDOW_MS = 5000;
 
 const IOS_PROMPT_BUTTONS = {allow: 'Allow', deny: 'Don’t Allow'};
 const ANDROID_PROMPT_BUTTONS = {
@@ -31,6 +37,16 @@ export async function installWithNotifications(permission: 'granted' | 'notAsked
   await launchAppWithStub();
 }
 
+export async function relaunchWithNotificationsDenied(): Promise<void> {
+  if (device.getPlatform() === 'ios') {
+    await launchAppWithStub({permissions: {notifications: 'NO'}});
+    return;
+  }
+  await device.terminateApp();
+  adbShell(['pm', 'revoke', ANDROID_PACKAGE, POST_NOTIFICATIONS]);
+  await launchAppWithStub();
+}
+
 /** Runs the step that opens the system notification prompt, then answers it like a user. */
 export async function answerNotificationPrompt(
   answer: PromptAnswer,
@@ -49,4 +65,25 @@ export async function answerNotificationPrompt(
   } finally {
     await device.enableSynchronization();
   }
+}
+
+async function pushStateRequestCount(): Promise<number> {
+  return (await stub.count(PUSH_ENABLE)) + (await stub.count(PUSH_DISABLE));
+}
+
+// A quiet window means the last push response has been handled.
+export async function settlePushTraffic(): Promise<void> {
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const sent = await pushStateRequestCount();
+    await wait(QUIET_WINDOW_MS);
+    if ((await pushStateRequestCount()) === sent) {
+      return;
+    }
+  }
+  throw new Error('Push requests kept arriving; the push state did not settle');
+}
+
+export async function waitForPushEnableSynced(after = 0): Promise<void> {
+  await stub.waitForRequest(PUSH_ENABLE, {after});
+  await settlePushTraffic();
 }

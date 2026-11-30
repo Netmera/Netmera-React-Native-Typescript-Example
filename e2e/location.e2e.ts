@@ -23,6 +23,12 @@ const ISTANBUL = {latitude: 41.0082, longitude: 28.9784};
 
 const isIos = () => device.getPlatform() === 'ios';
 
+type SdkEvent = {code: string; ea?: string; eb?: string};
+
+// swift-demo counts only location failures; iOS also reports this monitoring state as n:log.
+const IOS_MONITORING_STATUS =
+  'Geofence monitoring stopped. cause=noLocationPermission trigger=configUpdate configured=1 monitoring=0 status=notDetermined';
+
 async function waitForEvent(code: string, after: number, timeoutMs?: number) {
   const request = await stub.waitForRequest('event/fire', {
     after,
@@ -119,5 +125,32 @@ describe('Location', () => {
     }
 
     await waitForEvent(LOCATION_UPDATE, after, 30000);
+  });
+
+  it('a launch without location permission sends no geofence failure diagnostic', async () => {
+    // With permission, this config would start location work.
+    await stub.respond('session/init', {
+      cfg: {
+        locHist: true,
+        geofs: [{id: 'e2e', lt: ISTANBUL.latitude, lng: ISTANBUL.longitude, r: 100}],
+      },
+    });
+    if (isIos()) {
+      await launchAppWithStub({delete: true, permissions: {location: 'unset'}});
+    } else {
+      await installWithLocation('never');
+    }
+    await new Promise(resolve => setTimeout(resolve, 10000));
+
+    const geofenceDiagnostics = (await stub.requests())
+      .filter(request => request.path.includes('event/fire'))
+      .flatMap(request => JSON.parse(request.body).events as SdkEvent[])
+      .filter(
+        event =>
+          event.code === 'n:log' &&
+          !!event.ea?.startsWith('geofence') &&
+          !(isIos() && event.eb === IOS_MONITORING_STATUS),
+      );
+    jestExpect(geofenceDiagnostics).toEqual([]);
   });
 });
