@@ -70,7 +70,7 @@ async function openOnAndroid(push: PushOptions, nm: object): Promise<void> {
   }
 }
 
-async function waitForPostedNotification(title: string): Promise<void> {
+export async function waitForPostedNotification(title: string): Promise<void> {
   const deadline = Date.now() + TIMEOUT_MS;
   while (Date.now() < deadline) {
     if (
