@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		1F8F8B7083734940119DC8C7 /* Pods_NetmeraTSExample.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7F6136D9ED8C96F77F4D40A6 /* Pods_NetmeraTSExample.framework */; };
+		317534A2430FFFD656DF587A /* PushHistoryModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FAF96B3B4F421EE15EE0C4B /* PushHistoryModule.swift */; };
 		4AA76BE72C4E95CA7CA10122 /* Pods_Netmera_NotificationServiceExtension.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2B6EB92ABF96E77B052195AC /* Pods_Netmera_NotificationServiceExtension.framework */; };
 		52FEE23B2B3C525000878099 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 52FEE23A2B3C525000878099 /* GoogleService-Info.plist */; };
 		695A86D7FED8F816209083F1 /* Pods_Netmera_NotificationContentExtension.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9D4553362CC34DAD2791637B /* Pods_Netmera_NotificationContentExtension.framework */; };
@@ -16,6 +17,8 @@
 		AA0001112F96692500F3AC31 /* NetmeraEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000112F96692500F3AC31 /* NetmeraEnvironment.swift */; };
 		AA0002222F96692500F3AC31 /* NetmeraConfigProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000222F96692500F3AC31 /* NetmeraConfigProvider.swift */; };
 		AA0003332F96692500F3AC31 /* Settings.bundle in Resources */ = {isa = PBXBuildFile; fileRef = AA0000332F96692500F3AC31 /* Settings.bundle */; };
+		B93451B96883DE37B9E83B23 /* PushHistoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4FED84FDC082991C4A42EA3 /* PushHistoryStore.swift */; };
+		C1BEC1FA466E626C1E336E09 /* PushHistoryModule.m in Sources */ = {isa = PBXBuildFile; fileRef = 41C15ECEBAAF241585334813 /* PushHistoryModule.m */; };
 		C90035042F96692500F3AC31 /* Netmera-Config.plist in Resources */ = {isa = PBXBuildFile; fileRef = C90035032F96692500F3AC31 /* Netmera-Config.plist */; };
 		C90035052F96692500F3AC31 /* Netmera-Config.plist in Resources */ = {isa = PBXBuildFile; fileRef = C90035032F96692500F3AC31 /* Netmera-Config.plist */; };
 		C90035062F96692500F3AC31 /* Netmera-Config.plist in Resources */ = {isa = PBXBuildFile; fileRef = C90035032F96692500F3AC31 /* Netmera-Config.plist */; };
@@ -27,6 +30,7 @@
 		C9C49FC02B8E016300C13F7B /* NotificationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9C49FBF2B8E016300C13F7B /* NotificationViewController.swift */; };
 		C9C49FC32B8E016300C13F7B /* MainInterface.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = C9C49FC12B8E016300C13F7B /* MainInterface.storyboard */; };
 		C9C49FC72B8E016300C13F7B /* Netmera_NotificationContentExtension.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = C9C49FB92B8E016300C13F7B /* Netmera_NotificationContentExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		E234374B1D914EA474C958E1 /* PushHistoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4FED84FDC082991C4A42EA3 /* PushHistoryStore.swift */; };
 		FCA398A92A72C70A00CC8FFA /* nm_push_sound.wav in Resources */ = {isa = PBXBuildFile; fileRef = FCA398A82A72C70A00CC8FFA /* nm_push_sound.wav */; };
 		FE706143BA027CB21C03A090 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 4C45C3DF513093901CC0A606 /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
@@ -69,6 +73,8 @@
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = NetmeraTSExample/Info.plist; sourceTree = "<group>"; };
 		2B6EB92ABF96E77B052195AC /* Pods_Netmera_NotificationServiceExtension.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Netmera_NotificationServiceExtension.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		3B4392A12AC88292D35C810B /* Pods-NetmeraTSExample.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NetmeraTSExample.debug.xcconfig"; path = "Target Support Files/Pods-NetmeraTSExample/Pods-NetmeraTSExample.debug.xcconfig"; sourceTree = "<group>"; };
+		3FAF96B3B4F421EE15EE0C4B /* PushHistoryModule.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PushHistoryModule.swift; sourceTree = "<group>"; };
+		41C15ECEBAAF241585334813 /* PushHistoryModule.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = PushHistoryModule.m; sourceTree = "<group>"; };
 		4C45C3DF513093901CC0A606 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; name = PrivacyInfo.xcprivacy; path = NetmeraTSExample/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		52FEE23A2B3C525000878099 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		5709B34CF0A7D63546082F79 /* Pods-NetmeraTSExample.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NetmeraTSExample.release.xcconfig"; path = "Target Support Files/Pods-NetmeraTSExample/Pods-NetmeraTSExample.release.xcconfig"; sourceTree = "<group>"; };
@@ -103,6 +109,7 @@
 		C9D32DD62D63733800BC779B /* NetmeraTSExample-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "NetmeraTSExample-Bridging-Header.h"; sourceTree = "<group>"; };
 		DE177862AB4DA6DB198E9306 /* Pods-Netmera_NotificationServiceExtension.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Netmera_NotificationServiceExtension.debug.xcconfig"; path = "Target Support Files/Pods-Netmera_NotificationServiceExtension/Pods-Netmera_NotificationServiceExtension.debug.xcconfig"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
+		F4FED84FDC082991C4A42EA3 /* PushHistoryStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PushHistoryStore.swift; sourceTree = "<group>"; };
 		FCA398A82A72C70A00CC8FFA /* nm_push_sound.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = nm_push_sound.wav; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -188,6 +195,7 @@
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
 				BBD78D7AC51CEA395F1C20DB /* Pods */,
+				FE216469C583DB01E599E424 /* PushHistory */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -247,6 +255,17 @@
 				C9C49FC42B8E016300C13F7B /* Info.plist */,
 			);
 			path = Netmera_NotificationContentExtension;
+			sourceTree = "<group>";
+		};
+		FE216469C583DB01E599E424 /* PushHistory */ = {
+			isa = PBXGroup;
+			children = (
+				F4FED84FDC082991C4A42EA3 /* PushHistoryStore.swift */,
+				3FAF96B3B4F421EE15EE0C4B /* PushHistoryModule.swift */,
+				41C15ECEBAAF241585334813 /* PushHistoryModule.m */,
+			);
+			name = PushHistory;
+			path = PushHistory;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -547,6 +566,9 @@
 				C9C376D42D783AA1007FE3A6 /* AppDelegate.swift in Sources */,
 				AA0001112F96692500F3AC31 /* NetmeraEnvironment.swift in Sources */,
 				AA0002222F96692500F3AC31 /* NetmeraConfigProvider.swift in Sources */,
+				E234374B1D914EA474C958E1 /* PushHistoryStore.swift in Sources */,
+				317534A2430FFFD656DF587A /* PushHistoryModule.swift in Sources */,
+				C1BEC1FA466E626C1E336E09 /* PushHistoryModule.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -555,6 +577,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				C9C49FAD2B8DF3CB00C13F7B /* NotificationService.swift in Sources */,
+				B93451B96883DE37B9E83B23 /* PushHistoryStore.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
