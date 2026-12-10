@@ -9,6 +9,7 @@ import {
   NetmeraCarouselObject
 } from "react-native-netmera";
 import { DeviceEventEmitter } from "react-native";
+import { recordSdkDidOpen, recordSdkDidReceive } from "./src/pushHistory/pushHistory";
 
 export const PUSH_EVENT = 'NetmeraPushEvent';
 
@@ -22,11 +23,13 @@ export const onPushRegister = async (data: { pushToken: string }) => {
 
 export const onPushReceive = async (push: NetmeraPushObject) => {
   console.log('onPushReceive: ', push);
+  recordSdkDidReceive(push);
   DeviceEventEmitter.emit(PUSH_EVENT, { event: 'onPushReceive', data: push });
 };
 
 export const onPushOpen = async (push: NetmeraPushObject) => {
   console.log('onPushOpen: ', push);
+  recordSdkDidOpen(push);
   DeviceEventEmitter.emit(PUSH_EVENT, { event: 'onPushOpen', data: push });
 };
 

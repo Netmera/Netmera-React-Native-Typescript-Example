@@ -9,6 +9,7 @@ import {Netmera, NotificationPermissionStatus} from 'react-native-netmera';
 import MenuRow from '../ui/MenuRow';
 import SwitchRow from '../ui/SwitchRow';
 import AppColors from '../ui/AppColors';
+import {isIos} from '../helpers/DeviceUtils';
 
 const PERMISSION_TITLES: Record<NotificationPermissionStatus, string> = {
   [NotificationPermissionStatus.NotDetermined]: 'Not determined',
@@ -78,9 +79,17 @@ const Notification = () => {
       <MenuRow
         testID="notification.menu.inAppMessages"
         title="In-App Messages"
-        showDivider={false}
+        showDivider={isIos()}
         onPress={() => navigation.navigate('InAppMessages')}
       />
+      {isIos() ? (
+        <MenuRow
+          testID="notification.menu.pushHistory"
+          title="Push History"
+          showDivider={false}
+          onPress={() => navigation.navigate('PushHistory')}
+        />
+      ) : null}
     </ScrollView>
   );
 };

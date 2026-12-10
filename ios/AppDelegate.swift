@@ -48,6 +48,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
     willPresent notification: UNNotification,
     withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
   ) {
+      PushHistoryRecorder.record(notification, source: .willPresent)
       if #available(iOS 14, *) {
         completionHandler([.banner, .list, .badge, .sound])
       } else {
@@ -61,7 +62,17 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
     didReceive response: UNNotificationResponse,
     withCompletionHandler completionHandler: @escaping () -> Void
   ) {
+    PushHistoryRecorder.record(response.notification, source: .didReceiveResponse)
     completionHandler()
+  }
+
+  func application(
+    _ application: UIApplication,
+    didReceiveRemoteNotification userInfo: [AnyHashable: Any],
+    fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void
+  ) {
+    PushHistoryRecorder.record(userInfo: userInfo, source: .remoteNotification)
+    completionHandler(.noData)
   }
 
   // MARK: Deeplink Method
