@@ -8,17 +8,29 @@
 
 /* Begin PBXBuildFile section */
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
+		1C3E8DF3C3E151A55A165C2C /* NetmeraNotificationServiceExtension in Frameworks */ = {isa = PBXBuildFile; productRef = 3AD0BD6F4EDEBDAE0ABCD0A4 /* NetmeraNotificationServiceExtension */; };
 		1F8F8B7083734940119DC8C7 /* Pods_NetmeraTSExample.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7F6136D9ED8C96F77F4D40A6 /* Pods_NetmeraTSExample.framework */; };
+		25B133C530C56C238C299EA5 /* NetmeraAnalytic in Frameworks */ = {isa = PBXBuildFile; productRef = F9C3DB89BD98BBAC7832B03E /* NetmeraAnalytic */; };
+		264E436A6AB44D87B14959BC /* NetmeraNotificationCore in Frameworks */ = {isa = PBXBuildFile; productRef = BE9ACA01B1FA31C2BD9E630B /* NetmeraNotificationCore */; };
 		317534A2430FFFD656DF587A /* PushHistoryModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FAF96B3B4F421EE15EE0C4B /* PushHistoryModule.swift */; };
 		4AA76BE72C4E95CA7CA10122 /* Pods_Netmera_NotificationServiceExtension.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2B6EB92ABF96E77B052195AC /* Pods_Netmera_NotificationServiceExtension.framework */; };
 		52FEE23B2B3C525000878099 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 52FEE23A2B3C525000878099 /* GoogleService-Info.plist */; };
+		5DDAA8B8A3C2F2903FD7A107 /* NetmeraAdvertisingId in Frameworks */ = {isa = PBXBuildFile; productRef = ACB7C1F1145CA4D77F3D5533 /* NetmeraAdvertisingId */; };
+		648DFE1BFA34731CE4D3E580 /* NetmeraCore in Frameworks */ = {isa = PBXBuildFile; productRef = 09135F7A9978FD810BDF4499 /* NetmeraCore */; };
 		695A86D7FED8F816209083F1 /* Pods_Netmera_NotificationContentExtension.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9D4553362CC34DAD2791637B /* Pods_Netmera_NotificationContentExtension.framework */; };
+		74A2C3654E563A0F690CEE39 /* NetmeraLocation in Frameworks */ = {isa = PBXBuildFile; productRef = 15863E889933878037D24A3C /* NetmeraLocation */; };
+		7FAD8B5E1DA1934D5D394A37 /* NetmeraNotificationContentExtension in Frameworks */ = {isa = PBXBuildFile; productRef = C81DC398057CD8DD27C672B7 /* NetmeraNotificationContentExtension */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		975203B3C03D776906635466 /* NetmeraLiveActivity in Frameworks */ = {isa = PBXBuildFile; productRef = 25109824732F6EB97D485310 /* NetmeraLiveActivity */; };
+		A5B15411F0EB9E0772CA22A3 /* NetmeraAnalyticAutotracking in Frameworks */ = {isa = PBXBuildFile; productRef = 1FF1E328F2D0A6E9DF5BC581 /* NetmeraAnalyticAutotracking */; };
+		A8871D4DEEDD138AE448EE70 /* NetmeraGeofence in Frameworks */ = {isa = PBXBuildFile; productRef = 0C67F8104708A679D320CE83 /* NetmeraGeofence */; };
 		AA0001112F96692500F3AC31 /* NetmeraEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000112F96692500F3AC31 /* NetmeraEnvironment.swift */; };
 		AA0002222F96692500F3AC31 /* NetmeraConfigProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000222F96692500F3AC31 /* NetmeraConfigProvider.swift */; };
 		AA0003332F96692500F3AC31 /* Settings.bundle in Resources */ = {isa = PBXBuildFile; fileRef = AA0000332F96692500F3AC31 /* Settings.bundle */; };
 		B93451B96883DE37B9E83B23 /* PushHistoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4FED84FDC082991C4A42EA3 /* PushHistoryStore.swift */; };
 		C1BEC1FA466E626C1E336E09 /* PushHistoryModule.m in Sources */ = {isa = PBXBuildFile; fileRef = 41C15ECEBAAF241585334813 /* PushHistoryModule.m */; };
+		C3177946E83B6C537C2768DA /* NetmeraNotification in Frameworks */ = {isa = PBXBuildFile; productRef = 9AA332231748D79547498B56 /* NetmeraNotification */; };
+		C8FA61EB706A331094E3E1B0 /* NetmeraNotificationInbox in Frameworks */ = {isa = PBXBuildFile; productRef = CE1029F17F625C55DF2EA21A /* NetmeraNotificationInbox */; };
 		C90035042F96692500F3AC31 /* Netmera-Config.plist in Resources */ = {isa = PBXBuildFile; fileRef = C90035032F96692500F3AC31 /* Netmera-Config.plist */; };
 		C90035052F96692500F3AC31 /* Netmera-Config.plist in Resources */ = {isa = PBXBuildFile; fileRef = C90035032F96692500F3AC31 /* Netmera-Config.plist */; };
 		C90035062F96692500F3AC31 /* Netmera-Config.plist in Resources */ = {isa = PBXBuildFile; fileRef = C90035032F96692500F3AC31 /* Netmera-Config.plist */; };
@@ -121,6 +133,16 @@
 			buildActionMask = 2147483647;
 			files = (
 				1F8F8B7083734940119DC8C7 /* Pods_NetmeraTSExample.framework in Frameworks */,
+				648DFE1BFA34731CE4D3E580 /* NetmeraCore in Frameworks */,
+				264E436A6AB44D87B14959BC /* NetmeraNotificationCore in Frameworks */,
+				25B133C530C56C238C299EA5 /* NetmeraAnalytic in Frameworks */,
+				A5B15411F0EB9E0772CA22A3 /* NetmeraAnalyticAutotracking in Frameworks */,
+				975203B3C03D776906635466 /* NetmeraLiveActivity in Frameworks */,
+				C3177946E83B6C537C2768DA /* NetmeraNotification in Frameworks */,
+				5DDAA8B8A3C2F2903FD7A107 /* NetmeraAdvertisingId in Frameworks */,
+				74A2C3654E563A0F690CEE39 /* NetmeraLocation in Frameworks */,
+				A8871D4DEEDD138AE448EE70 /* NetmeraGeofence in Frameworks */,
+				C8FA61EB706A331094E3E1B0 /* NetmeraNotificationInbox in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -129,6 +151,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				4AA76BE72C4E95CA7CA10122 /* Pods_Netmera_NotificationServiceExtension.framework in Frameworks */,
+				1C3E8DF3C3E151A55A165C2C /* NetmeraNotificationServiceExtension in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -139,6 +162,7 @@
 				C9C49FBD2B8E016300C13F7B /* UserNotificationsUI.framework in Frameworks */,
 				C9C49FBB2B8E016300C13F7B /* UserNotifications.framework in Frameworks */,
 				695A86D7FED8F816209083F1 /* Pods_Netmera_NotificationContentExtension.framework in Frameworks */,
+				7FAD8B5E1DA1934D5D394A37 /* NetmeraNotificationContentExtension in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -288,6 +312,7 @@
 				00EEFC60759A1932668264C0 /* [CP] Embed Pods Frameworks */,
 				E235C05ADACE081382539298 /* [CP] Copy Pods Resources */,
 				FCCFC18FD3202C6EE5CE141A /* [CP-User] [RNFB] Core Configuration */,
+				087FCDB2523CFA77C99FCBA7 /* [RNNetmera] Netmera Swift package */,
 			);
 			buildRules = (
 			);
@@ -296,6 +321,18 @@
 				C9C49FC62B8E016300C13F7B /* PBXTargetDependency */,
 			);
 			name = NetmeraTSExample;
+			packageProductDependencies = (
+				09135F7A9978FD810BDF4499 /* NetmeraCore */,
+				BE9ACA01B1FA31C2BD9E630B /* NetmeraNotificationCore */,
+				F9C3DB89BD98BBAC7832B03E /* NetmeraAnalytic */,
+				1FF1E328F2D0A6E9DF5BC581 /* NetmeraAnalyticAutotracking */,
+				25109824732F6EB97D485310 /* NetmeraLiveActivity */,
+				9AA332231748D79547498B56 /* NetmeraNotification */,
+				ACB7C1F1145CA4D77F3D5533 /* NetmeraAdvertisingId */,
+				15863E889933878037D24A3C /* NetmeraLocation */,
+				0C67F8104708A679D320CE83 /* NetmeraGeofence */,
+				CE1029F17F625C55DF2EA21A /* NetmeraNotificationInbox */,
+			);
 			productName = NetmeraTSExample;
 			productReference = 13B07F961A680F5B00A75B9A /* NetmeraTSExample.app */;
 			productType = "com.apple.product-type.application";
@@ -314,6 +351,9 @@
 			dependencies = (
 			);
 			name = Netmera_NotificationServiceExtension;
+			packageProductDependencies = (
+				3AD0BD6F4EDEBDAE0ABCD0A4 /* NetmeraNotificationServiceExtension */,
+			);
 			productName = Netmera_NotificationServiceExtension;
 			productReference = C9C49FAA2B8DF3CB00C13F7B /* Netmera_NotificationServiceExtension.appex */;
 			productType = "com.apple.product-type.app-extension";
@@ -332,6 +372,9 @@
 			dependencies = (
 			);
 			name = Netmera_NotificationContentExtension;
+			packageProductDependencies = (
+				C81DC398057CD8DD27C672B7 /* NetmeraNotificationContentExtension */,
+			);
 			productName = Netmera_NotificationContentExtension;
 			productReference = C9C49FB92B8E016300C13F7B /* Netmera_NotificationContentExtension.appex */;
 			productType = "com.apple.product-type.app-extension";
@@ -365,6 +408,9 @@
 				Base,
 			);
 			mainGroup = 83CBB9F61A601CBA00E9B192;
+			packageReferences = (
+				72ECDC1F08D5AF13CD8FB35B /* XCRemoteSwiftPackageReference "swift-sdk" */,
+			);
 			productRefGroup = 83CBBA001A601CBA00E9B192 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -443,6 +489,25 @@
 			shellPath = /bin/sh;
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-NetmeraTSExample/Pods-NetmeraTSExample-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
+		};
+		087FCDB2523CFA77C99FCBA7 /* [RNNetmera] Netmera Swift package */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "[RNNetmera] Netmera Swift package";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -e\nDEST_DIR=\"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}\"\nnetmera_embed() {\n  name=\"$(basename \"$1\")\"\n  mkdir -p \"$DEST_DIR\"\n  # Swift package artifacts are read-only and rsync -a keeps that, but rsync (on the next build)\n  # and codesign both have to rewrite the copy.\n  [ ! -d \"$DEST_DIR/$name\" ] || chmod -R u+w \"$DEST_DIR/$name\"\n  rsync -a --delete --exclude 'Headers' --exclude 'PrivateHeaders' --exclude 'Modules' \"$1\" \"$DEST_DIR/\"\n  chmod -R u+w \"$DEST_DIR/$name\"\n  if [ -n \"${EXPANDED_CODE_SIGN_IDENTITY:-}\" ] && [ \"${CODE_SIGNING_REQUIRED:-}\" != \"NO\" ] && [ \"${CODE_SIGNING_ALLOWED:-}\" != \"NO\" ]; then\n    /usr/bin/codesign --force --sign \"$EXPANDED_CODE_SIGN_IDENTITY\" ${OTHER_CODE_SIGN_FLAGS:-} --preserve-metadata=identifier,entitlements \"$DEST_DIR/$name\"\n  fi\n}\nfor name in NetmeraNotificationServiceExtension NetmeraNotificationContentExtension; do\n  [ ! -d \"${BUILT_PRODUCTS_DIR}/$name.framework\" ] || netmera_embed \"${BUILT_PRODUCTS_DIR}/$name.framework\"\ndone\nif [ \"${ACTION:-}\" = \"install\" ]; then\n  for sig in \"${BUILT_PRODUCTS_DIR}\"/RNNetmera/Netmera*.xcframework-*.signature; do\n    [ -f \"$sig\" ] || continue\n    [ ! -f \"${BUILT_PRODUCTS_DIR}/$(basename \"$sig\")\" ] || rm -f \"$sig\"\n  done\nfi\n";
 		};
 		9BA91AE1B7F9A137700CEEB1 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -1135,6 +1200,80 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		72ECDC1F08D5AF13CD8FB35B /* XCRemoteSwiftPackageReference "swift-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/Netmera/swift-sdk";
+			requirement = {
+				kind = exactVersion;
+				version = 4.32.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		09135F7A9978FD810BDF4499 /* NetmeraCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 72ECDC1F08D5AF13CD8FB35B /* XCRemoteSwiftPackageReference "swift-sdk" */;
+			productName = NetmeraCore;
+		};
+		0C67F8104708A679D320CE83 /* NetmeraGeofence */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 72ECDC1F08D5AF13CD8FB35B /* XCRemoteSwiftPackageReference "swift-sdk" */;
+			productName = NetmeraGeofence;
+		};
+		15863E889933878037D24A3C /* NetmeraLocation */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 72ECDC1F08D5AF13CD8FB35B /* XCRemoteSwiftPackageReference "swift-sdk" */;
+			productName = NetmeraLocation;
+		};
+		1FF1E328F2D0A6E9DF5BC581 /* NetmeraAnalyticAutotracking */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 72ECDC1F08D5AF13CD8FB35B /* XCRemoteSwiftPackageReference "swift-sdk" */;
+			productName = NetmeraAnalyticAutotracking;
+		};
+		25109824732F6EB97D485310 /* NetmeraLiveActivity */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 72ECDC1F08D5AF13CD8FB35B /* XCRemoteSwiftPackageReference "swift-sdk" */;
+			productName = NetmeraLiveActivity;
+		};
+		3AD0BD6F4EDEBDAE0ABCD0A4 /* NetmeraNotificationServiceExtension */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 72ECDC1F08D5AF13CD8FB35B /* XCRemoteSwiftPackageReference "swift-sdk" */;
+			productName = NetmeraNotificationServiceExtension;
+		};
+		9AA332231748D79547498B56 /* NetmeraNotification */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 72ECDC1F08D5AF13CD8FB35B /* XCRemoteSwiftPackageReference "swift-sdk" */;
+			productName = NetmeraNotification;
+		};
+		ACB7C1F1145CA4D77F3D5533 /* NetmeraAdvertisingId */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 72ECDC1F08D5AF13CD8FB35B /* XCRemoteSwiftPackageReference "swift-sdk" */;
+			productName = NetmeraAdvertisingId;
+		};
+		BE9ACA01B1FA31C2BD9E630B /* NetmeraNotificationCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 72ECDC1F08D5AF13CD8FB35B /* XCRemoteSwiftPackageReference "swift-sdk" */;
+			productName = NetmeraNotificationCore;
+		};
+		C81DC398057CD8DD27C672B7 /* NetmeraNotificationContentExtension */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 72ECDC1F08D5AF13CD8FB35B /* XCRemoteSwiftPackageReference "swift-sdk" */;
+			productName = NetmeraNotificationContentExtension;
+		};
+		CE1029F17F625C55DF2EA21A /* NetmeraNotificationInbox */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 72ECDC1F08D5AF13CD8FB35B /* XCRemoteSwiftPackageReference "swift-sdk" */;
+			productName = NetmeraNotificationInbox;
+		};
+		F9C3DB89BD98BBAC7832B03E /* NetmeraAnalytic */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 72ECDC1F08D5AF13CD8FB35B /* XCRemoteSwiftPackageReference "swift-sdk" */;
+			productName = NetmeraAnalytic;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 83CBB9F71A601CBA00E9B192 /* Project object */;
 }

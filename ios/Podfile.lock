@@ -73,29 +73,6 @@ PODS:
     - nanopb/encode (= 3.30910.0)
   - nanopb/decode (3.30910.0)
   - nanopb/encode (3.30910.0)
-  - NetmeraAdvertisingId (4.31.0):
-    - NetmeraAnalytic (= 4.31.0)
-  - NetmeraAnalytic (4.31.0):
-    - NetmeraSwiftCore (= 4.31.0)
-  - NetmeraAnalyticAutotracking (4.31.0):
-    - NetmeraAnalytic (= 4.31.0)
-  - NetmeraGeofence (4.31.0):
-    - NetmeraLocation (= 4.31.0)
-  - NetmeraLiveActivity (4.31.0):
-    - NetmeraSwiftCore (= 4.31.0)
-  - NetmeraLocation (4.31.0):
-    - NetmeraAnalytic (= 4.31.0)
-  - NetmeraNotification (4.31.0):
-    - NetmeraNotificationCore (= 4.31.0)
-  - NetmeraNotificationContentExtension (4.31.0):
-    - NetmeraNotificationCore (= 4.31.0)
-  - NetmeraNotificationCore (4.31.0):
-    - NetmeraAnalytic (= 4.31.0)
-  - NetmeraNotificationInbox (4.31.0):
-    - NetmeraNotificationCore (= 4.31.0)
-  - NetmeraNotificationServiceExtension (4.31.0):
-    - NetmeraNotificationCore (= 4.31.0)
-  - NetmeraSwiftCore (4.31.0)
   - PromisesObjC (2.4.1)
   - RCT-Folly (2024.11.18.00):
     - RCT-Folly/Default (= 2024.11.18.00)
@@ -2042,16 +2019,8 @@ PODS:
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
     - Yoga
-  - RNNetmera (2.5.0-beta01):
+  - RNNetmera (3.0.0-beta02):
     - hermes-engine
-    - NetmeraAdvertisingId (= 4.31.0)
-    - NetmeraAnalytic (= 4.31.0)
-    - NetmeraAnalyticAutotracking (= 4.31.0)
-    - NetmeraGeofence (= 4.31.0)
-    - NetmeraLiveActivity (= 4.31.0)
-    - NetmeraLocation (= 4.31.0)
-    - NetmeraNotification (= 4.31.0)
-    - NetmeraNotificationInbox (= 4.31.0)
     - RCTRequired
     - RCTTypeSafety
     - React-bridging
@@ -2135,8 +2104,6 @@ DEPENDENCIES:
   - fmt (from `build/rndeps-facades/fmt`)
   - glog (from `build/rndeps-facades/glog`)
   - hermes-engine (from `../node_modules/react-native/sdks/hermes-engine/hermes-engine.podspec`)
-  - NetmeraNotificationContentExtension (= 4.31.0)
-  - NetmeraNotificationServiceExtension (= 4.31.0)
   - RCT-Folly (from `build/rndeps-facades/RCT-Folly`)
   - RCTDeprecation (from `build/rncore-facades/RCTDeprecation`)
   - RCTRequired (from `build/rncore-facades/RCTRequired`)
@@ -2239,18 +2206,6 @@ SPEC REPOS:
     - GoogleDataTransport
     - GoogleUtilities
     - nanopb
-    - NetmeraAdvertisingId
-    - NetmeraAnalytic
-    - NetmeraAnalyticAutotracking
-    - NetmeraGeofence
-    - NetmeraLiveActivity
-    - NetmeraLocation
-    - NetmeraNotification
-    - NetmeraNotificationContentExtension
-    - NetmeraNotificationCore
-    - NetmeraNotificationInbox
-    - NetmeraNotificationServiceExtension
-    - NetmeraSwiftCore
     - PromisesObjC
 
 EXTERNAL SOURCES:
@@ -2465,18 +2420,6 @@ SPEC CHECKSUMS:
   GoogleUtilities: 4e0c2ad9fa0d0d18b5c4df8bf57b461cba35b0bb
   hermes-engine: 79484fc4e58f328d01b9339ef899ca633d3702ee
   nanopb: fad817b59e0457d11a5dfbde799381cd727c1275
-  NetmeraAdvertisingId: d43457cb3b050f59e0d91d7f27032e4e470520f8
-  NetmeraAnalytic: 0e765f5c40ad0fd0b6fff3bf0384e2016b08ee87
-  NetmeraAnalyticAutotracking: b41f01a5c9535a4abaeda6d73c5fb5840ed61ab5
-  NetmeraGeofence: 4a6e52f7b26e9fdbf388723d887d3824d1fcd0f9
-  NetmeraLiveActivity: de35b065cbfdbe46203d09d215990c67407261f6
-  NetmeraLocation: e26dd05fc01d6788da57a7a1cc016fe5144564f9
-  NetmeraNotification: 2b5af64e2ce90ef66a470035288a482d7ca85a0c
-  NetmeraNotificationContentExtension: c4b28c5a36bade978b77ef54da2d52f328d51fdf
-  NetmeraNotificationCore: be9e82a072e0a4188ce39552320ca7ca5391c2d1
-  NetmeraNotificationInbox: 39d2f39653992bc9b61a6c2e3727371a9f571837
-  NetmeraNotificationServiceExtension: 08f1388e8f5b57009de059d6ad1cf8057e760dc2
-  NetmeraSwiftCore: c3fbb9f339ab4298322261a863952e26929fcebe
   PromisesObjC: 752c3227f599e3467650e47ea36f433eeb10c273
   RCT-Folly: 82921e585c0400eda46fac1068297aa9dfb035e4
   RCTDeprecation: 02160dc7c1a1aef6efe0b5b218033a59c779f751
@@ -2563,11 +2506,11 @@ SPEC CHECKSUMS:
   RNFBApp: 21e4d8c20656c236a818ee2eff3f859557ceff33
   RNFBMessaging: e3e31aec89cd0eb986c87ec8247f598190b61c36
   RNGestureHandler: ff4d2593592603d6106a0eafff9c7e89ba0fb57a
-  RNNetmera: f58fc8d6f98b1d2cefecf54c6deb2ae80ff7c9eb
+  RNNetmera: b7380ad1daf67fec197fcbdadd746293541e085f
   RNScreens: c9d086e2d5de6dfa9ab97e11218e044483c90ed6
   SocketRocket: 37aec555668fb852ec12e3c0de59a86ca58f0871
   Yoga: d1c536142c5ff8ec8cd856ab2a7c227a1d875c8e
 
-PODFILE CHECKSUM: b9b0c93554fc44b442fad9fb3b31bc45e0de7410
+PODFILE CHECKSUM: 261ce1fe9ce4245d2265f8a6f2694a711031976d
 
 COCOAPODS: 1.16.2
