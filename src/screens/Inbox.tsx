@@ -427,10 +427,10 @@ const Inbox = () => {
             <Text testID="inbox.list.summary" style={styles.summary}>
               {summaryText}
             </Text>
-          ) : null
+          ) : undefined
         }
         ListEmptyComponent={
-          loading ? null : (
+          loading ? undefined : (
             <View testID="inbox.list.emptyState" style={styles.empty}>
               <Text style={styles.emptyTitle}>No messages</Text>
               <Text style={styles.emptyHint}>Pull down to refresh</Text>
