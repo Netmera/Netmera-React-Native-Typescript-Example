@@ -215,7 +215,7 @@ const App = () => {
     <GestureHandlerRootView style={{flex: 1}}>
       <SafeAreaProvider>
         <NetmeraAnalyticProvider navigationRef={navRef}>
-          <StatusBar barStyle="dark-content" backgroundColor={AppColors.surface} />
+          <StatusBar barStyle="dark-content" />
           <Navigation ref={navRef} />
           <PushEventModal />
           <Toast />

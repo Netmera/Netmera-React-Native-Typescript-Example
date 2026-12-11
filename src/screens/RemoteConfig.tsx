@@ -3,7 +3,7 @@
  */
 
 import React, {useCallback, useEffect, useRef, useState} from 'react';
-import {Platform, Pressable, ScrollView, StyleSheet, Text, View} from 'react-native';
+import {Platform, Pressable, ScrollView, ScrollViewInstance, StyleSheet, Text, View} from 'react-native';
 import {useFocusEffect} from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
 import {isRemoteConfigFetchError, Netmera, NetmeraRemoteConfig} from 'react-native-netmera';
@@ -132,7 +132,7 @@ const RemoteConfig = () => {
   const [updateLog, setUpdateLog] = useState('Update listener: waiting…');
   const [menu, setMenu] = useState<'type' | 'keys' | null>(null);
   const mounted = useRef(true);
-  const configScroll = useRef<ScrollView>(null);
+  const configScroll = useRef<ScrollViewInstance>(null);
 
   const show = useCallback((next: NetmeraRemoteConfig | null) => {
     setConfig(next);

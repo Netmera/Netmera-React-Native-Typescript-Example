@@ -15,7 +15,7 @@ export const useDeeplinkUrl = () => {
     // If the app is not already open, it will be launched and the URL will be passed as 'initialUrl'.
     const getUrlAsync = async () => {
       const initialUrl = await Linking.getInitialURL();
-      setDeeplinkUrl(initialUrl);
+      setDeeplinkUrl(initialUrl ?? null);
     };
     getUrlAsync();
 
