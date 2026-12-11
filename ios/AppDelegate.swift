@@ -1,37 +1,18 @@
 import UIKit
 import React
-import React_RCTAppDelegate
-import ReactAppDependencyProvider
 import RNNetmera
 import NetmeraNotification
 import Firebase
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterDelegate {
+  // RNFBMessaging reads UIApplication.shared.delegate.window at launch; the scene owns the real window.
   var window: UIWindow?
-  
-  var reactNativeDelegate: ReactNativeDelegate?
-  var reactNativeFactory: RCTReactNativeFactory?
-  
+
   func application(
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil
   ) -> Bool {
-    let delegate = ReactNativeDelegate()
-    let factory = RCTReactNativeFactory(delegate: delegate)
-    delegate.dependencyProvider = RCTAppDependencyProvider()
-    
-    reactNativeDelegate = delegate
-    reactNativeFactory = factory
-    
-    window = UIWindow(frame: UIScreen.main.bounds)
-    
-    factory.startReactNative(
-      withModuleName: "NetmeraTSExample",
-      in: window,
-      launchOptions: launchOptions
-    )
-    
     UNUserNotificationCenter.current().delegate = self
     
     // Call before RNNetmera.initNetmera()
@@ -75,11 +56,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
     completionHandler(.noData)
   }
 
-  // MARK: Deeplink Method
-  func application(_ app: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey : Any] = [:]) -> Bool {
-    return RCTLinkingManager.application(app, open: url, options: options)
-  }
-  
   private func initializeNetmera() {
       // Netmera config from iOS Settings (Config/NetmeraConfigProvider)
       NetmeraConfigProvider.registerSettingsBundleDefaults()
@@ -87,20 +63,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
       
       let netmeraParams = NetmeraParams(apiKey: apiKey, baseUrl: baseUrl, appGroupName: "group.com.netmera.demo.reactnative")
       RNNetmera.initialize(params: netmeraParams)
-  }
-}
-
-class ReactNativeDelegate: RCTDefaultReactNativeFactoryDelegate {
-  override func sourceURL(for bridge: RCTBridge) -> URL? {
-    self.bundleURL()
-  }
-
-  override func bundleURL() -> URL? {
-#if DEBUG
-    RCTBundleURLProvider.sharedSettings().jsBundleURL(forBundleRoot: "index")
-#else
-    Bundle.main.url(forResource: "main", withExtension: "jsbundle")
-#endif
   }
 }
 

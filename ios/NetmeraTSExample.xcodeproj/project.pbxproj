@@ -23,6 +23,7 @@
 		C90035052F96692500F3AC31 /* Netmera-Config.plist in Resources */ = {isa = PBXBuildFile; fileRef = C90035032F96692500F3AC31 /* Netmera-Config.plist */; };
 		C90035062F96692500F3AC31 /* Netmera-Config.plist in Resources */ = {isa = PBXBuildFile; fileRef = C90035032F96692500F3AC31 /* Netmera-Config.plist */; };
 		C9C376D42D783AA1007FE3A6 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9C376D32D783A96007FE3A6 /* AppDelegate.swift */; };
+		C9C376D62D783AA1007FE3A6 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9C376D52D783A96007FE3A6 /* SceneDelegate.swift */; };
 		C9C49FAD2B8DF3CB00C13F7B /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9C49FAC2B8DF3CB00C13F7B /* NotificationService.swift */; };
 		C9C49FB12B8DF3CB00C13F7B /* Netmera_NotificationServiceExtension.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = C9C49FAA2B8DF3CB00C13F7B /* Netmera_NotificationServiceExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		C9C49FBB2B8E016300C13F7B /* UserNotifications.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C9C49FBA2B8E016300C13F7B /* UserNotifications.framework */; };
@@ -96,6 +97,7 @@
 		C9A9AFE72D675CB800FE82DF /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		C9A9AFE92D675CB800FE82DF /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 		C9C376D32D783A96007FE3A6 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		C9C376D52D783A96007FE3A6 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		C9C49FAA2B8DF3CB00C13F7B /* Netmera_NotificationServiceExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = Netmera_NotificationServiceExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		C9C49FAC2B8DF3CB00C13F7B /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
 		C9C49FAE2B8DF3CB00C13F7B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -152,6 +154,7 @@
 				C9D32DD62D63733800BC779B /* NetmeraTSExample-Bridging-Header.h */,
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
 				C9C376D32D783A96007FE3A6 /* AppDelegate.swift */,
+				C9C376D52D783A96007FE3A6 /* SceneDelegate.swift */,
 				13B07FB61A68108700A75B9A /* Info.plist */,
 				81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */,
 				4C45C3DF513093901CC0A606 /* PrivacyInfo.xcprivacy */,
@@ -564,6 +567,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				C9C376D42D783AA1007FE3A6 /* AppDelegate.swift in Sources */,
+				C9C376D62D783AA1007FE3A6 /* SceneDelegate.swift in Sources */,
 				AA0001112F96692500F3AC31 /* NetmeraEnvironment.swift in Sources */,
 				AA0002222F96692500F3AC31 /* NetmeraConfigProvider.swift in Sources */,
 				E234374B1D914EA474C958E1 /* PushHistoryStore.swift in Sources */,
@@ -754,6 +758,14 @@
 					"${PODS_ROOT}/React-graphics/react/renderer/graphics/platform/ios",
 					"${PODS_ROOT}/React-featureflags",
 					"${PODS_ROOT}/React-renderercss",
+					"${PODS_ROOT}/React-Fabric/react/renderer/components/scrollview/platform/cxx",
+					"${PODS_ROOT}/React-Fabric/react/renderer/components/scrollview/platform/ios",
+					"${PODS_ROOT}/React-FabricComponents/react/renderer/textlayoutmanager/platform/ios",
+					"${PODS_ROOT}/React-FabricComponents/react/renderer/components/text/platform/cxx",
+					"${PODS_ROOT}/React-FabricComponents/react/renderer/components/textinput/platform/ios",
+					"${PODS_ROOT}/React-FabricComponents/react/renderer/components/switch/iosswitch",
+					"${PODS_ROOT}/React-bridging",
+					"${PODS_ROOT}/React-cxxstableapi",
 				);
 				IPHONEOS_DEPLOYMENT_TARGET = 12.4;
 				LD = "";
@@ -860,6 +872,14 @@
 					"${PODS_ROOT}/React-graphics/react/renderer/graphics/platform/ios",
 					"${PODS_ROOT}/React-featureflags",
 					"${PODS_ROOT}/React-renderercss",
+					"${PODS_ROOT}/React-Fabric/react/renderer/components/scrollview/platform/cxx",
+					"${PODS_ROOT}/React-Fabric/react/renderer/components/scrollview/platform/ios",
+					"${PODS_ROOT}/React-FabricComponents/react/renderer/textlayoutmanager/platform/ios",
+					"${PODS_ROOT}/React-FabricComponents/react/renderer/components/text/platform/cxx",
+					"${PODS_ROOT}/React-FabricComponents/react/renderer/components/textinput/platform/ios",
+					"${PODS_ROOT}/React-FabricComponents/react/renderer/components/switch/iosswitch",
+					"${PODS_ROOT}/React-bridging",
+					"${PODS_ROOT}/React-cxxstableapi",
 				);
 				IPHONEOS_DEPLOYMENT_TARGET = 12.4;
 				LD = "";

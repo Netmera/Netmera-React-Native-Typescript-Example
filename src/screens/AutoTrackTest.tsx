@@ -271,7 +271,7 @@ const AutoTrackTest = () => {
         <TouchableOpacity
           style={[styles.btn, styles.btnPrimary]}
           accessibilityLabel="form-submit-btn"
-          onPress={handleSubmit(data => log(`form submit: ${JSON.stringify(data)}`))}>
+          onPress={() => handleSubmit(data => log(`form submit: ${JSON.stringify(data)}`))()}>
           <Text style={styles.btnTextWhite}>Submit Form</Text>
         </TouchableOpacity>
 

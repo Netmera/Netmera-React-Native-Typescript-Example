@@ -60,6 +60,14 @@ target 'NetmeraTSExample' do
             config.build_settings['DEFINES_MODULE'] = 'NO'
           end
         end
+        # react-native-date-picker uses quoted React imports ("RCTComponent.h"); the prebuilt
+        # React core (default since RN 0.88) only exposes them as React.framework headers.
+        if target.name == 'react-native-date-picker'
+          target.build_configurations.each do |config|
+            paths = Array(config.build_settings['HEADER_SEARCH_PATHS'] || '$(inherited)')
+            config.build_settings['HEADER_SEARCH_PATHS'] = paths + ['"${PODS_XCFRAMEWORKS_BUILD_DIR}/React-Core-prebuilt/React.framework/Headers"']
+          end
+        end
         target.build_configurations.each do |config|
           config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.1'
         end
