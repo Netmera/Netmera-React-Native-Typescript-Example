@@ -18,6 +18,7 @@ import { getApp } from '@react-native-firebase/app';
 import { getMessaging, setBackgroundMessageHandler } from '@react-native-firebase/messaging';
 import {HmsPushMessaging, RNRemoteMessage} from '@hmscore/react-native-hms-push';
 import DeviceInfo from 'react-native-device-info';
+import {recordRemoteMessage} from './src/pushHistory/pushHistory';
 
 Netmera.setPushLifecycleCallbacks(
   onPushRegister,
@@ -30,6 +31,7 @@ Netmera.setPushLifecycleCallbacks(
 
 setBackgroundMessageHandler(getMessaging(getApp()), async remoteMessage => {
   console.log('Message handled in the background!', remoteMessage);
+  recordRemoteMessage(remoteMessage.data, 'fcm');
   if (Netmera.isNetmeraRemoteMessage(remoteMessage.data)) {
     Netmera.onNetmeraFirebasePushMessageReceived(
       remoteMessage.from,
@@ -44,6 +46,7 @@ if (Platform.OS === 'android') {
       HmsPushMessaging.setBackgroundMessageHandler(async dataMessage => {
         const remoteMessage = new RNRemoteMessage(dataMessage);
         let data = JSON.parse(remoteMessage.getData());
+        recordRemoteMessage(data, 'hms');
         if (Netmera.isNetmeraRemoteMessage(data)) {
           Netmera.onNetmeraHuaweiPushMessageReceived(
               remoteMessage.getFrom(),

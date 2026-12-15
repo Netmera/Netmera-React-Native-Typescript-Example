@@ -7,7 +7,7 @@
  */
 
 import React, {useEffect} from 'react';
-import {Linking, StatusBar, View} from 'react-native';
+import {EmitterSubscription, Linking, StatusBar, View} from 'react-native';
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
 import {SafeAreaProvider} from 'react-native-safe-area-context';
 import {createStaticNavigation, useNavigationContainerRef} from '@react-navigation/native';
@@ -35,6 +35,7 @@ import Profile from './src/screens/Profile';
 import Permissions from './src/screens/Permissions';
 import InAppMessages from './src/screens/InAppMessages';
 import PushHistory from './src/screens/PushHistory';
+import {recordRemoteMessage} from './src/pushHistory/pushHistory';
 import RemoteConfig from './src/screens/RemoteConfig';
 import AutoTrackingAutomation, {
   AutoTrackingAutomationModal,
@@ -168,8 +169,9 @@ const App = () => {
       })
       .catch(error => console.log('FCM token error: ', error));
 
-    onMessage(fcmMessaging, async remoteMessage => {
+    const unsubscribeFcmMessages = onMessage(fcmMessaging, async remoteMessage => {
       console.log(JSON.stringify(remoteMessage));
+      recordRemoteMessage(remoteMessage.data as {[key: string]: string} | undefined, 'fcm');
       if (
         Netmera.isNetmeraRemoteMessage(
           remoteMessage.data as {[key: string]: string},
@@ -181,35 +183,48 @@ const App = () => {
         );
       }
     });
+    return unsubscribeFcmMessages;
   }, []);
 
-  if (isAndroid()) {
+  useEffect(() => {
+    if (!isAndroid()) {
+      return;
+    }
+    let mounted = true;
+    let hmsMessages: EmitterSubscription | undefined;
     DeviceInfo.hasHms().then((hmsAvailable) => {
-      if (hmsAvailable) {
-        //HMS methods
-        HmsPushInstanceId.getToken('')
-            .then((result) => {
-              // @ts-ignore
-              Netmera.onNetmeraNewToken(result.result);
-            })
-            .catch((err) => {
-              console.error('[getToken] Error/Exception: ' + JSON.stringify(err));
-            });
-
-        HmsPushEvent.onRemoteMessageReceived((event: any) => {
-          // @ts-ignore
-          const remoteMessage = new RNRemoteMessage(event.msg);
-          let data = JSON.parse(remoteMessage.getData());
-          if (Netmera.isNetmeraRemoteMessage(data)) {
-            Netmera.onNetmeraHuaweiPushMessageReceived(
-                remoteMessage.getFrom(),
-                data,
-            );
-          }
-        });
+      if (!hmsAvailable || !mounted) {
+        return;
       }
+      //HMS methods
+      HmsPushInstanceId.getToken('')
+          .then((result) => {
+            // @ts-ignore
+            Netmera.onNetmeraNewToken(result.result);
+          })
+          .catch((err) => {
+            console.error('[getToken] Error/Exception: ' + JSON.stringify(err));
+          });
+
+      // Typed as void, but returns the emitter subscription.
+      hmsMessages = HmsPushEvent.onRemoteMessageReceived((event: any) => {
+        // @ts-ignore
+        const remoteMessage = new RNRemoteMessage(event.msg);
+        let data = JSON.parse(remoteMessage.getData());
+        recordRemoteMessage(data, 'hms');
+        if (Netmera.isNetmeraRemoteMessage(data)) {
+          Netmera.onNetmeraHuaweiPushMessageReceived(
+              remoteMessage.getFrom(),
+              data,
+          );
+        }
+      }) as unknown as EmitterSubscription;
     });
-  }
+    return () => {
+      mounted = false;
+      hmsMessages?.remove();
+    };
+  }, []);
 
   return (
     <GestureHandlerRootView style={{flex: 1}}>
