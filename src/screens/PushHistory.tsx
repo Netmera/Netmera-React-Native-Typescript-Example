@@ -8,6 +8,7 @@ import {
   Alert,
   AppState,
   FlatList,
+  Platform,
   Pressable,
   RefreshControl,
   Share,
@@ -19,6 +20,8 @@ import {useNavigation} from '@react-navigation/native';
 import {Netmera} from 'react-native-netmera';
 import AppColors from '../ui/AppColors';
 import TextButton from '../ui/TextButton';
+import ActionMenu, {ActionMenuItem} from '../ui/ActionMenu';
+import {isIos} from '../helpers/DeviceUtils';
 import {
   addPushHistoryListener,
   clearPushHistory,
@@ -44,18 +47,19 @@ const details = (entry: PushHistoryEntry) =>
     `Saved from: ${entry.savedFrom}`,
     `Payload from: ${entry.payloadSource}`,
     `Key: ${entry.contentKey}`,
-    `Request ID: ${entry.requestIdentifier ?? '-'}`,
+    ...(isIos() ? [`Request ID: ${entry.requestIdentifier ?? '-'}`] : []),
     'Observations:',
     ...entry.observations.map(o => `- ${formatTime(o.time)} · ${o.source} · app: ${o.appState}`),
     'Payload:',
     entry.payloadJSON,
   ].join('\n');
 
-/** Lists the pushes saved by the native push history (iOS), with the hooks that observed each one. */
+/** Lists the pushes saved by the native push history, with the hooks that observed each one. */
 const PushHistory = () => {
   const navigation = useNavigation<any>();
   const [entries, setEntries] = useState<PushHistoryEntry[]>([]);
   const [refreshing, setRefreshing] = useState(false);
+  const [menuItems, setMenuItems] = useState<ActionMenuItem[]>();
 
   const reload = useCallback(async () => {
     try {
@@ -74,7 +78,7 @@ const PushHistory = () => {
   useEffect(() => {
     reload();
     const changes = addPushHistoryListener(reload);
-    // Picks up pushes the service extension saved while the app was away.
+    // On iOS, picks up pushes the service extension saved while the app was away.
     const appState = AppState.addEventListener('change', state => {
       if (state === 'active') reload();
     });
@@ -115,6 +119,17 @@ const PushHistory = () => {
         : []),
       ['Delete', () => removePushHistoryEntry(entry.id)],
     ];
+    if (!isIos()) {
+      setMenuItems(
+        actions.map(([title, onPress], index) => ({
+          id: title,
+          title,
+          destructive: index === actions.length - 1,
+          onPress,
+        })),
+      );
+      return;
+    }
     ActionSheetIOS.showActionSheetWithOptions(
       {
         options: [...actions.map(([title]) => title), 'Close'],
@@ -127,7 +142,7 @@ const PushHistory = () => {
 
   const renderItem = ({item}: {item: PushHistoryEntry}) => {
     const state = item.receivedInForeground ? 'Foreground' : 'Background';
-    const opened = item.wasOpened ? ' · Opened' : '';
+    const opened = (item.wasOpened ? ' · Opened' : '') + (item.wasDismissed ? ' · Dismissed' : '');
     const text = [item.title, item.body].filter(Boolean).join(' — ');
     const preview =
       item.payloadJSON.length > PREVIEW_LENGTH
@@ -160,16 +175,24 @@ const PushHistory = () => {
   };
 
   return (
-    <FlatList
-      testID="pushHistory.list"
-      style={styles.container}
-      contentInsetAdjustmentBehavior="automatic"
-      data={entries}
-      keyExtractor={item => item.id}
-      renderItem={renderItem}
-      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} />}
-      ListEmptyComponent={<Text style={styles.empty}>No pushes recorded yet.</Text>}
-    />
+    <>
+      <FlatList
+        testID="pushHistory.list"
+        style={styles.container}
+        contentInsetAdjustmentBehavior="automatic"
+        data={entries}
+        keyExtractor={item => item.id}
+        renderItem={renderItem}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} />}
+        ListEmptyComponent={<Text style={styles.empty}>No pushes recorded yet.</Text>}
+      />
+      <ActionMenu
+        testID="pushHistory.actions"
+        visible={menuItems !== undefined}
+        sections={menuItems ? [menuItems] : []}
+        onClose={() => setMenuItems(undefined)}
+      />
+    </>
   );
 };
 
@@ -199,7 +222,7 @@ const styles = StyleSheet.create({
   },
   detail: {
     marginTop: 4,
-    fontFamily: 'Menlo',
+    fontFamily: Platform.select({ios: 'Menlo', default: 'monospace'}),
     fontSize: 11,
     color: AppColors.mutedText,
   },

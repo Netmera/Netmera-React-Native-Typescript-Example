@@ -55,6 +55,8 @@ dependencies {
 
     // The version of react-native is set by the React Native Gradle Plugin
     implementation("com.facebook.react:react-android")
+    // Provided at runtime by react-native-netmera; keep in sync with its netmeraAndroidVersion.
+    compileOnly("com.netmera:nmcore:4.28.0")
     androidTestImplementation("com.wix:detox:+")
 
     if (hermesEnabled.toBoolean()) {
