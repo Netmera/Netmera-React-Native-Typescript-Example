@@ -2,7 +2,7 @@
 
 NETMERA is a Mobile Application Engagement Platform. We offer a series of development tools and app communication features to help your mobile business ignite and soar.
 
-This is a TypeScript example project demonstrating the integration of the [react-native-netmera](https://github.com/Netmera/Netmera-React-Native) SDK. It covers push notifications (FCM + HMS), in-app messaging, push inbox, analytics events, user identification, user profile attributes, permissions, coupons, geofence/location, and deeplink handling for both Android and iOS.
+This is a TypeScript example project demonstrating the integration of the [react-native-netmera](https://github.com/Netmera/netmera-sdk-react-native) SDK. It covers push notifications (FCM + HMS), in-app messaging, push inbox, analytics events, user identification, user profile attributes, permissions, coupons, geofence/location, and deeplink handling for both Android and iOS.
 
 ## Running the Example
 
@@ -17,6 +17,8 @@ npm install
 ```
 npm run pod-install
 ```
+
+The first iOS build downloads the Netmera Swift package, which can take a few minutes.
 
 **Start Metro:**
 
@@ -42,103 +44,85 @@ npm run ios
 
 2. Download `google-services.json` file and place it into android/app/ folder.
 
-3. In your project's build gradle file, add the following dependencies.
+3. In your project's `android/build.gradle`, add the Google Services and Huawei AGConnect plugins and the Huawei and Netmera repositories.
 
 ```
 buildscript {
     repositories {
         google()
         mavenCentral()
-        maven {url 'https://developer.huawei.com/repo/'}
+        maven { url 'https://developer.huawei.com/repo/' }
     }
 
     dependencies {
-        classpath 'com.android.tools.build:gradle:4.1.3'
-        classpath 'com.google.gms:google-services:4.3.10'
-        classpath 'com.huawei.agconnect:agcp:1.6.3.300'
+        classpath 'com.google.gms:google-services:4.5.0'
+        classpath 'com.huawei.agconnect:agcp:1.9.3.300'
     }
 }
 
 allprojects {
     repositories {
-        google()
-        mavenCentral()
-        maven { url 'https://maven.google.com'}
-        maven { url 'https://developer.huawei.com/repo/'}
+        maven { url 'https://maven.google.com' }
+        maven { url 'https://developer.huawei.com/repo/' }
         maven { url "https://release.netmera.com/release/android" }
     }
 }
 ```
 
-4. In your app's build gradle file, add the following dependency.
-
-```
-
- dependencies {
-
-     implementation 'androidx.core:core:1.9.0'
-
- }
-```
-
-5. Add the following into the top of app's build.gradle file.
+4. Add the following into the top of `android/app/build.gradle`.
 
 ```
 apply plugin: 'com.google.gms.google-services'
 apply plugin: 'com.huawei.agconnect'
 ```
 
-6. Create an application class as shown below.
+5. Initialize the Netmera SDK in your Application class.
 
-- Initialize Netmera SDK in your Application class.
+```kotlin
+class MainApplication : Application(), ReactApplication {
 
-```
-    public class MainApplication extends Application {
+    override fun onCreate() {
+        super.onCreate()
+        loadReactNative(this)
 
-        @Override
-        public void onCreate() {
-            super.onCreate();
-            RNNetmeraConfiguration netmeraConfiguration = new RNNetmeraConfiguration.Builder()
-                .firebaseSenderId(<YOUR GCM SENDER ID>)
-                .huaweiSenderId(<YOUR HMS SENDER ID>)
-                .apiKey(<YOUR NETMERA API KEY>)
-                .logging(true) // This is for enabling Netmera logs.
-                .build(this);
-            RNNetmera.initNetmera(netmeraConfiguration);
-        }
+        val netmeraConfiguration = RNNetmeraConfiguration.Builder()
+            .firebaseSenderId(<YOUR GCM SENDER ID>)
+            .huaweiSenderId(<YOUR HMS SENDER ID>)
+            .apiKey(<YOUR NETMERA API KEY>)
+            .logging(true) // This is for enabling Netmera logs.
+            .build(this)
+
+        RNNetmera.initNetmera(netmeraConfiguration)
     }
+}
 ```
 
 ## Setup - iOS Part
 
-1. Add the following post_install block to the end of your Podfile.
+The native Netmera iOS SDK is installed with **Swift Package Manager (SPM)**. You don't add it yourself: `pod install` adds the [Netmera swift-sdk](https://github.com/Netmera/swift-sdk) package to your Xcode project and sets up your app target to include the Netmera frameworks, including a `[RNNetmera] Netmera Swift package` build phase. No Podfile change is needed, and it works with or without `use_frameworks!`.
 
-```
-post_install do |installer|
-  installer.pods_project.targets.each do |target|
-    if target.name.include?('Swinject')
-      target.build_configurations.each do |config|
-        config.build_settings['BUILD_LIBRARY_FOR_DISTRIBUTION'] = 'YES'
-      end
-    end
-  end
-end
-```
+react-native-netmera sets the version of the Netmera package: each `pod install` sets it to the native SDK version this react-native-netmera release uses, so don't change it in Xcode. You get a newer native SDK by updating react-native-netmera.
 
-2. Navigate to ios folder in your terminal and run the following command.
+1. Navigate to ios folder in your terminal and run the following command.
 
 ```
 $ pod install
 ```
 
-3. Enable push notifications for your project
+The first build downloads the Netmera package, which can take a few minutes. Commit the `Package.resolved` file that Xcode creates under `YourApp.xcworkspace/xcshareddata/swiftpm/`.
+
+`pod install` prints `[SPM] WARNING!!! Pod RNNetmera is using swift package(s) ... with static linking` unless you run it with `USE_FRAMEWORKS=dynamic`. You can ignore it: react-native-netmera handles both static and dynamic pods.
+
+With React Native 0.87 or later and no `use_frameworks!` in your Podfile, the build fails with `Umbrella for module '...' already covers this directory` if another library in your app also installs a Swift package through `spm_dependency` (for example react-native-auth0). This comes from React Native. To avoid it, add `use_frameworks! :linkage => :static` to your app target in the Podfile and run `pod install` again.
+
+2. Enable push notifications for your project
    1. If you have not generated a valid push notification certificate yet,
       generate one and then export by following the steps explained in [Configuring Push Notifications section of App Distribution Guide](https://developer.apple.com/documentation/usernotifications/setting_up_a_remote_notification_server/establishing_a_certificate-based_connection_to_apns#2947597)
    2. Export the generated push certificate in .p12 format and upload to Netmera Dashboard.
    3. Enable Push Notifications capability for your application as explained in [Enable Push Notifications](https://developer.netmera.com/en/IOS/Quick-Start#enable-push-notifications) guide.
    4. Enable Remote notifications background mode for your application as explained in [Configuring Background Modes](https://developer.apple.com/documentation/usernotifications/setting_up_a_remote_notification_server/pushing_background_updates_to_your_app#2980038) guide.
 
-4. Add the `Netmera-Config.plist` file to your ios/YOUR-APP directory.
+3. Add the `Netmera-Config.plist` file to your ios/YOUR-APP directory.
 
 ```
 <?xml version="1.0" encoding="UTF-8"?>
@@ -171,7 +155,7 @@ $ pod install
 </plist>
 ```
 
-5. Shape your AppDelegate.swift as following.
+4. Shape your AppDelegate.swift as following.
 
 #### AppDelegate.swift
 
@@ -187,15 +171,14 @@ import RNNetmera
 RNNetmera.initNetmera()
 ```
 
-6. In order to use iOS10 Media Push, follow the instructions in [Netmera Product Hub.](https://user.netmera.com/netmera-developer-guide/platforms/ios/new-ios-swift/push-notifications/media-push) Differently, you should add the pods to the top of the `Podfile` as below.
+5. In order to use Media Push, follow the instructions in [Netmera Product Hub](https://user.netmera.com/netmera-developer-guide/platforms/ios/new-ios-swift/push-notifications/media-push) to create your Notification Service Extension and Notification Content Extension targets. Then link the Netmera products to them. `pod install` has already added the Netmera Swift package to your project, so you don't add the package again:
 
-   ```
-   // For receiving Media Push, you must add Netmera pods to top of your Podfile.
-   pod 'NetmeraNotificationServiceExtension', "4.30.0"
-   pod "NetmeraNotificationContentExtension", "4.30.0"
-   ```
+   1. In Xcode, select your Notification Service Extension target → **General** → **Frameworks and Libraries** → **+**, and add `NetmeraNotificationServiceExtension`.
+   2. Select your Notification Content Extension target → **General** → **Frameworks and Libraries** → **+**, and add `NetmeraNotificationContentExtension`.
 
-7. In order to use the widget URL callback, add these lines into `AppDelegate.swift` file.
+   Both come from the same package as your app, so they stay on the version react-native-netmera uses when you upgrade. The `[RNNetmera] Netmera Swift package` build phase embeds these frameworks in your app, where the extensions load them from.
+
+6. In order to use the widget URL callback, add these lines into `AppDelegate.swift` file.
 
 ```
 import NetmeraNotification
@@ -242,6 +225,7 @@ export const onPushOpen = async (push: NetmeraPushObject) => {
   console.log('onPushOpen: ', push);
 };
 
+// Android only: iOS does not report notification dismissals.
 export const onPushDismiss = async (push: NetmeraPushObject) => {
   console.log('onPushDismiss: ', push);
 };
@@ -580,6 +564,10 @@ startDataTransfer() method, the SDK will attempt to resend any requests that wer
 ```
  Netmera.startDataTransfer();
 ```
+
+##### Remote Config
+
+For reading the cached config, fetching it and listening for updates, see the [Remote Config screen](src/screens/RemoteConfig.tsx) in this example project.
 
 Please explore the [source code](src/) of this example project for detailed information.
 
