@@ -1,0 +1,15 @@
+{
+  "originHash" : "5dd40207d6502be1a05349f68504db554390a7ab34ac949a90e9d3e713ef0ff1",
+  "pins" : [
+    {
+      "identity" : "swift-sdk",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/Netmera/swift-sdk",
+      "state" : {
+        "revision" : "f74b578b212884f92ac31cf338a54495edd83675",
+        "version" : "4.32.0"
+      }
+    }
+  ],
+  "version" : 3
+}
