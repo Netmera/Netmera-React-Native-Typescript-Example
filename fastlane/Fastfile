@@ -70,6 +70,13 @@ def build_ipa
   )
 end
 
+def upload_dsyms
+  upload_symbols_to_crashlytics(
+    gsp_path: File.join(ROOT, "ios/NetmeraTSExample/GoogleService-Info.plist"),
+    binary_path: File.join(ROOT, "ios/Pods/FirebaseCrashlytics/upload-symbols")
+  )
+end
+
 def set_android_version(version_name, version_code)
   content = File.read(ANDROID_GRADLE)
   content = content.gsub(/versionCode\s+\d+/,        "versionCode #{version_code}")
@@ -88,6 +95,7 @@ platform :ios do
     increment_version_number(version_number: version[:semver], xcodeproj: PROJECT)
     increment_build_number(build_number: version[:build], xcodeproj: PROJECT)
     build_ipa
+    upload_dsyms
     upload_to_testflight(
       api_key: api_key,
       ipa: File.join(BETA_DIR, "NetmeraTSExample.ipa"),
